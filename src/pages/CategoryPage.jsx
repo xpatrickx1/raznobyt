@@ -1,14 +1,17 @@
 import { useState, useEffect } from 'react';
 import { useParams, useLocation, useSearchParams } from 'react-router-dom';
-import { Navigate } from '../i18n/router';
+import { Navigate, useNavigate } from '../i18n/router';
 import withRouter from '../lib/withRouter';
 import { getProductsByCategory } from '../lib/products';
 import staticProducts from '../data/products.js';
 import categories from '../data/categories.json';
 import CategoryView from '../components/Category/CategoryView';
+import NotFound from './NotFound';
+import { CATEGORY_PAGE_SIZE, getTotalPages } from '../lib/pagination';
 
-function CategoryPage({ slug: externalSlug = null }) {
-  const { slug: paramSlug } = useParams();
+function CategoryPage({ slug: externalSlug = null, page: externalPage = null }) {
+  const { slug: paramSlug, page: pageParam } = useParams();
+  const navigate = useNavigate();
   const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const slug = externalSlug ?? paramSlug;
@@ -23,6 +26,18 @@ function CategoryPage({ slug: externalSlug = null }) {
   }
 
   if (!cat) return <Navigate to="/catalog/" replace />;
+
+  // Сторінка пагінації: /catalog/<slug>/page/<N>/ (N ≥ 2). /page/1/ → сторінка категорії; інші — 404
+  let page = 1;
+  if (externalPage) {
+    page = externalPage;
+  } else if (pageParam !== undefined) {
+    if (pageParam === '1') return <Navigate to={expectedPath} replace />;
+    const n = /^[1-9][0-9]*$/.test(pageParam) ? parseInt(pageParam, 10) : NaN;
+    const total = getTotalPages(staticProducts.filter(p => p.category === cat.id).length, CATEGORY_PAGE_SIZE);
+    if (!(n >= 2 && n <= total)) return <NotFound />;
+    page = n;
+  }
 
   // eslint-disable-next-line react-hooks/rules-of-hooks
   useEffect(() => {
@@ -55,6 +70,20 @@ function CategoryPage({ slug: externalSlug = null }) {
   };
 
   const update = (updates) => {
+    // Зміна фільтрів на сторінці N ≥ 2 повертає на першу сторінку категорії
+    if (page > 1) {
+      const next = new URLSearchParams(location.search);
+      next.delete('page');
+      Object.entries(updates).forEach(([key, value]) => {
+        if (key === 'page') return;
+        next.delete(key);
+        if (Array.isArray(value)) value.forEach(v => next.append(key, v));
+        else if (value !== undefined && value !== null && value !== '') next.set(key, String(value));
+      });
+      const qs = next.toString();
+      navigate({ pathname: expectedPath, search: qs ? `?${qs}` : '' }, { replace: true });
+      return;
+    }
     setSearchParams(prev => {
       const next = new URLSearchParams(prev);
       Object.entries(updates).forEach(([key, value]) => {
@@ -79,8 +108,6 @@ function CategoryPage({ slug: externalSlug = null }) {
   const selectedDensities = getArray('densities');
   const selectedWidths = getArray('widths');
   const selectedCompositions = getArray('compositions');
-  const parsedPage = parseInt(searchParams.get('page') || '1', 10);
-  const page = Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
 
   const setSearch = (val) => update({ q: val, page: undefined });
   const setSelectedSubcats = (arr) => update({ subcats: arr, page: undefined });
@@ -89,7 +116,10 @@ function CategoryPage({ slug: externalSlug = null }) {
   const setSelectedDensities = (arr) => update({ densities: arr, page: undefined });
   const setSelectedWidths = (arr) => update({ widths: arr, page: undefined });
   const setSelectedCompositions = (arr) => update({ compositions: arr, page: undefined });
-  const setPage = (val) => update({ page: typeof val === 'function' ? val(page) : val });
+  const setPage = (val) => {
+    const n = typeof val === 'function' ? val(page) : val;
+    navigate(n > 1 ? `${expectedPath}page/${n}/` : expectedPath);
+  };
 
   const clearAllFilters = () => {
     update({

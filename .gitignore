@@ -30,6 +30,9 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# Sitemap <lastmod> registry (build state; kept between CI runs via actions/cache)
+lastmod-manifest.json
+
 # Local cache
 *.local
 .cache/

@@ -68,17 +68,16 @@ async function generate() {
         pages.push({ url: `/catalog/${cat.slug}/`, component: 'CategoryPage', props: { slug: cat.slug } });
     }
 
-    // Сторінки пагінації категорій ?page=N (N ≥ 2): окремі файли page-N.html,
-    // nginx віддає їх за запитом /catalog/<slug>/?page=N (див. конфіг для CEO). У sitemap не потрапляють.
+    // Сторінки пагінації категорій /catalog/<slug>/page/<N>/ (N ≥ 2) — окремі статичні файли
+    // catalog/<slug>/page/<N>/index.html (SEO-ТЗ brief_web-developer_pagination-static). У sitemap не потрапляють.
     for (const cat of categories) {
         const count = products.filter(p => p.category === cat.id).length;
         const totalPages = getTotalPages(count, CATEGORY_PAGE_SIZE);
         for (let n = 2; n <= totalPages; n++) {
             pages.push({
-                url: `/catalog/${cat.slug}/?page=${n}`,
+                url: `/catalog/${cat.slug}/page/${n}/`,
                 component: 'CategoryPage',
-                props: { slug: cat.slug },
-                outFile: `/catalog/${cat.slug}/page-${n}.html`,
+                props: { slug: cat.slug, page: n },
                 paginated: true,
             });
         }
@@ -96,7 +95,6 @@ async function generate() {
         .map(p => ({
             ...p,
             url: p.url === '/' ? '/ru/' : `/ru${p.url}`,
-            outFile: p.outFile ? `/ru${p.outFile}` : undefined,
             lang: 'ru',
             baseUrl: p.url,
         }));
@@ -105,11 +103,8 @@ async function generate() {
 
     console.log(`Pre-rendering ${pages.length} pages...`);
 
-    // Хеш змісту сторінки для <lastmod>: без хешів файлів збірки й ?v=<версія>, які змінюються щозбірки
+    // Хеш значущого вмісту сторінки для <lastmod> (SEO-ТЗ brief_web-developer_sitemap-lastmod)
     const contentHashes = new Map();
-    const normalizeForHash = (str) => String(str || '')
-        .replace(/([?&])v=\d+/g, '$1')
-        .replace(/-[A-Za-z0-9_-]{8}(\.(?:js|css|webp|png|jpe?g|svg|gif|avif|woff2?|pdf|p7s|docx?|xml))/g, '$1');
 
     for (const page of pages) {
         const { url, component, props = {} } = page;
@@ -117,10 +112,7 @@ async function generate() {
         try {
             const { appHtml, helmet } = await render(url, component, props);
 
-            contentHashes.set(url, crypto.createHash('sha1')
-                .update(normalizeForHash(appHtml))
-                .update(normalizeForHash(helmet ? `${helmet.title}${helmet.meta}${helmet.link}` : ''))
-                .digest('hex'));
+            contentHashes.set(url, hashSignificantContent(appHtml, helmet));
 
             let html = template.replace('<!--app-html-->', appHtml);
 
@@ -143,19 +135,16 @@ async function generate() {
                 );
             }
 
-            let targetFile;
-            if (page.outFile) {
-                targetFile = path.join(root, 'dist', page.outFile);
-            } else {
-                let targetDir = path.join(root, 'dist');
-                if (url !== '/') {
-                    targetDir = path.join(root, 'dist', url.endsWith('/') ? url.slice(0, -1) : url);
-                }
-                targetFile = path.join(targetDir, 'index.html');
+            let targetDir = path.join(root, 'dist');
+            if (url !== '/') {
+                targetDir = path.join(root, 'dist', url.endsWith('/') ? url.slice(0, -1) : url);
             }
 
-            fs.mkdirSync(path.dirname(targetFile), { recursive: true });
-            fs.writeFileSync(targetFile, html);
+            if (!fs.existsSync(targetDir)) {
+                fs.mkdirSync(targetDir, { recursive: true });
+            }
+
+            fs.writeFileSync(path.join(targetDir, 'index.html'), html);
             console.log(`✓ Rendered ${url}`);
         } catch (e) {
             console.error(`X Error rendering ${url}:`, e.message);
@@ -188,26 +177,37 @@ async function generate() {
     console.log('Injecting critical CSS into all pages...');
     await injectCriticalCss();
 
-    // <lastmod>: дата зберігається, доки зміст сторінки не змінився.
-    // Попередній маніфест береться з живого сайту (/lastmod.json); якщо його немає — дата поточної збірки.
-    const today = new Date().toISOString().slice(0, 10);
-    const prevLastmod = await loadPrevLastmod();
-    const lastmodManifest = {};
-    for (const [url, hash] of contentHashes) {
-        const prev = prevLastmod[url];
-        lastmodManifest[url] = {
-            hash,
-            lastmod: prev && prev.hash === hash && /^\d{4}-\d{2}-\d{2}$/.test(prev.lastmod) ? prev.lastmod : today,
-        };
+    // Сторінки sitemap: без 404, пагінації /page/N/ і карток без категорії (/catalog/unknown/)
+    const sitemapPages = pages
+        .filter(page => page.url !== '/404/' && !page.paginated && !page.url.includes('/catalog/unknown/'));
+
+    // <lastmod>: дата лишається, доки хеш значущого вмісту сторінки не змінився.
+    // Реєстр lastmod-manifest.json лежить у корені проєкту (не в dist/, на сайт не потрапляє);
+    // у GitHub Actions зберігається між збірками через actions/cache (див. deploy.yml).
+    const buildTime = new Date().toISOString().replace(/\.\d{3}Z$/, '+00:00');
+    const manifestPath = path.join(root, 'lastmod-manifest.json');
+    let prevManifest = {};
+    try {
+        prevManifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8')) || {};
+    } catch {
+        console.log('No lastmod-manifest.json found, all pages get the build time');
     }
-    fs.writeFileSync(path.join(root, 'dist', 'lastmod.json'), JSON.stringify(lastmodManifest));
-    console.log('✓ Generated lastmod.json');
+    const lastmodManifest = {};
+    for (const page of sitemapPages) {
+        const hash = contentHashes.get(page.url);
+        if (!hash) continue;
+        const prev = prevManifest[page.url];
+        const keepPrev = prev && prev.hash === hash
+            && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+00:00$/.test(prev.lastmod)
+            && prev.lastmod <= buildTime;
+        lastmodManifest[page.url] = { hash, lastmod: keepPrev ? prev.lastmod : buildTime };
+    }
+    fs.writeFileSync(manifestPath, JSON.stringify(lastmodManifest, null, 1));
+    console.log('✓ Updated lastmod-manifest.json');
 
     // Generate sitemap.xml (з hreflang-альтернативами UA/RU)
-    // Без: 404, сторінок пагінації ?page=N, карток без категорії (/catalog/unknown/, SEO-ТЗ завдання 5)
     const ruBaseUrls = new Set(ruPages.map(p => p.baseUrl));
-    const urlsXml = pages
-        .filter(page => page.url !== '/404/' && !page.paginated && !page.url.includes('/catalog/unknown/'))
+    const urlsXml = sitemapPages
         .map(page => {
             const isHome = page.baseUrl === '/';
             const alternates = ruBaseUrls.has(page.baseUrl) ? `
@@ -216,8 +216,8 @@ async function generate() {
     <xhtml:link rel="alternate" hreflang="x-default" href="${DOMAIN}${page.baseUrl}"/>` : '';
             return `
   <url>
-    <loc>${DOMAIN}${page.url}</loc>${alternates}
-    <lastmod>${lastmodManifest[page.url]?.lastmod || today}</lastmod>
+    <loc>${DOMAIN}${page.url}</loc>
+    <lastmod>${lastmodManifest[page.url]?.lastmod || buildTime}</lastmod>${alternates}
     <changefreq>${isHome ? 'daily' : 'weekly'}</changefreq>
     <priority>${isHome ? '1.0' : '0.8'}</priority>
   </url>`;
@@ -245,18 +245,54 @@ Sitemap: ${DOMAIN}/sitemap.xml
     console.log('SSG complete!');
 }
 
-async function loadPrevLastmod() {
-    // Локальна перевірка без мережі: SITEMAP_LASTMOD_OFFLINE=1
-    if (process.env.SITEMAP_LASTMOD_OFFLINE === '1') return {};
-    try {
-        const res = await fetch(`${DOMAIN}/lastmod.json`, { signal: AbortSignal.timeout(10000) });
-        if (!res.ok) return {};
-        const data = await res.json();
-        return data && typeof data === 'object' ? data : {};
-    } catch (e) {
-        console.warn('⚠ Previous lastmod.json not loaded, using build date:', e.message);
-        return {};
+// Прибирає з HTML елемент, що починається з позиції start, разом із вкладеними однойменними тегами
+function removeElementAt(html, start) {
+    const tag = html.slice(start + 1).match(/^[a-zA-Z0-9]+/)[0];
+    const re = new RegExp(`<(/?)${tag}\\b[^>]*>`, 'g');
+    re.lastIndex = start;
+    let depth = 0;
+    let m;
+    while ((m = re.exec(html))) {
+        if (m[1]) depth--;
+        else if (!m[0].endsWith('/>')) depth++;
+        if (depth === 0) return html.slice(0, start) + html.slice(re.lastIndex);
     }
+    return html.slice(0, start);
+}
+
+// Значущий вміст: title, description і <main> без шапки, меню, футера, <script>/<style>
+// та блоків із data-lastmod-ignore («Схожі товари»); нормалізація пробілів, хешів збірки й ?v=
+function hashSignificantContent(appHtml, helmet) {
+    let main = String(appHtml || '');
+    const mainStart = main.indexOf('<main');
+    const mainEnd = main.lastIndexOf('</main>');
+    if (mainStart !== -1 && mainEnd !== -1) main = main.slice(mainStart, mainEnd);
+
+    let idx;
+    while ((idx = main.indexOf('data-lastmod-ignore')) !== -1) {
+        const start = main.lastIndexOf('<', idx);
+        main = removeElementAt(main, start);
+    }
+
+    main = main
+        .replace(/<script[\s\S]*?<\/script>/gi, '')
+        .replace(/<style[\s\S]*?<\/style>/gi, '')
+        .replace(/<!--[\s\S]*?-->/g, '')
+        .replace(/([?&])v=\d+/g, '$1')
+        .replace(/-[A-Za-z0-9_-]{8}(\.(?:js|css|webp|png|jpe?g|svg|gif|avif|woff2?|pdf|p7s|docx?|xml))/g, '$1')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+    const title = helmet ? helmet.title.toString() : '';
+    const descMatch = helmet ? helmet.meta.toString().match(/<meta[^>]*name="description"[^>]*>/) : null;
+
+    return crypto.createHash('sha256')
+        .update(title.replace(/\s+/g, ' ').trim())
+        .update('\n')
+        .update(descMatch ? descMatch[0] : '')
+        .update('\n')
+        .update(main)
+        .digest('hex');
 }
 
 generate().catch(console.error);

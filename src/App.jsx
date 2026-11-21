@@ -33,6 +33,7 @@ const ROUTES = {
   ],
   dynamic: [
     { path: '/catalog/:slug/', element: <CategoryPage /> },
+    { path: '/catalog/:slug/page/:page/', element: <CategoryPage /> },
     { path: '/catalog/:category/:slug/', element: <ProductPage /> },
   ],
 };

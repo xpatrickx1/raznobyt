@@ -2737,7 +2737,7 @@ a.lang-btn {
   margin-top: 40px;
 }
 
-/* Пагінація категорій (посилання ?page=N) */
+/* Пагінація категорій (/catalog/<slug>/page/<N>/) */
 .catalog-pagination {
   display: flex;
   flex-wrap: wrap;

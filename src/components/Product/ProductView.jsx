@@ -573,7 +573,8 @@ export default function ProductView({ product, related = [] }) {
                     )}
 
                     {related.length > 0 && (
-                        <div>
+                        // data-lastmod-ignore: блок «Схожі товари» не впливає на <lastmod> у sitemap
+                        <div data-lastmod-ignore="true">
                             <div className="section__header" style={{ textAlign: 'left', marginBottom: 28 }}>
                                 <div className="section__eyebrow">{lang === 'ru' ? 'Также интересно' : 'Також цікаво'}</div>
                                 <h2 className="section__title" style={{ fontSize: 28 }}>{t('product.relatedProducts')}</h2>

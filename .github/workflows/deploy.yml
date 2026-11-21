@@ -30,6 +30,14 @@ jobs:
       - name: Generate optimized product images
         run: npm run images:generate
 
+      # Реєстр дат <lastmod> для sitemap.xml (scripts/generate.js) між збірками; на сайт не потрапляє
+      - name: Restore sitemap lastmod manifest
+        uses: actions/cache/restore@v4
+        with:
+          path: lastmod-manifest.json
+          key: lastmod-manifest-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: lastmod-manifest-
+
       - name: Build project
         run: npm run build
 
@@ -42,3 +50,9 @@ jobs:
           server-dir: ${{ secrets.FTP_PATH }}
           local-dir: dist/
           dangerous-clean-slate: false
+
+      - name: Save sitemap lastmod manifest
+        uses: actions/cache/save@v4
+        with:
+          path: lastmod-manifest.json
+          key: lastmod-manifest-${{ github.run_id }}-${{ github.run_attempt }}

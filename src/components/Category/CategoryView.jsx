@@ -7,7 +7,7 @@ import { textByCategory } from '../categoryText/catText.js';
 import HeroSection from '../HeroSection';
 import { getCompositionOption, getProductCompositionGroups } from '../../data/compositions.js';
 import { Link } from '../../i18n/router';
-import { CATEGORY_PAGE_SIZE, getTotalPages, pageQuery } from '../../lib/pagination';
+import { CATEGORY_PAGE_SIZE, getTotalPages } from '../../lib/pagination';
 
 const COLOR_MAP = {
     navy: '#1A3B6E', white: '#F0F0F0', khaki: '#7B7B4E', blue: '#2563EB',
@@ -48,7 +48,7 @@ export default function CategoryView({
     const targetRef = useRef(null);
     const [mobileFilters, setMobileFilters] = useState(false);
     // «Завантажити більше» дописує товари наступних сторінок без зміни URL;
-    // сама сторінка задається ?page=N (посилання пагінації нижче)
+    // сама сторінка задається адресою /page/N/ (посилання пагінації нижче)
     const [extraChunks, setExtraChunks] = useState(0);
     const [expandedSections, setExpandedSections] = useState(['subcat', 'type', 'color', 'composition', 'width']);
     const [mobileCols, setMobileCols] = useState(() => {
@@ -68,35 +68,25 @@ export default function CategoryView({
         }
     };
 
-    // Scroll to product block when filters change or page resets/decreases
+    // Scroll to product block when filters change or another page (/page/N/) is opened
     const skipScrollRef = useRef(false);
     const prevSearch = useRef(locationSearch);
+    const prevPageRef = useRef(page);
     useEffect(() => {
-        if (prevSearch.current !== locationSearch) {
+        if (prevSearch.current !== locationSearch || prevPageRef.current !== page) {
             const shouldSkipScroll = skipScrollRef.current;
             skipScrollRef.current = false;
 
-            const prevParams = new URLSearchParams(prevSearch.current);
-            const currentParams = new URLSearchParams(locationSearch);
-
-            const prevPage = parseInt(prevParams.get('page') || '1', 10);
-            const currentPage = parseInt(currentParams.get('page') || '1', 10);
-
-            prevParams.delete('page');
-            currentParams.delete('page');
-
-            const filtersChanged = prevParams.toString() !== currentParams.toString();
-
             setExtraChunks(0);
 
-            // Scroll up if filters changed or another page was opened
-            if (!shouldSkipScroll && (filtersChanged || currentPage !== prevPage)) {
+            if (!shouldSkipScroll) {
                 targetRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
 
             prevSearch.current = locationSearch;
+            prevPageRef.current = page;
         }
-    }, [locationSearch]);
+    }, [locationSearch, page]);
 
     const { FABRIC_TYPES, COLORS, DENSITIES, WIDTHS, COMPOSITIONS, SUBCATS } = useMemo(() => {
         const types = new Set();
@@ -225,15 +215,19 @@ export default function CategoryView({
     const visibleEnd = pageStart + visible.length;
     const hasMore = visibleEnd < filtered.length;
 
-    // Посилання пагінації зберігають інші параметри (фільтри), змінюють лише page
+    // Посилання пагінації: /catalog/<slug>/ і /catalog/<slug>/page/<N>/; фільтри (query) зберігаються
     const pageLink = (n) => {
         const params = new URLSearchParams(locationSearch || '');
-        if (n > 1) params.set('page', String(n)); else params.delete('page');
+        params.delete('page');
         const search = params.toString();
-        return { pathname: `/catalog/${cat.slug}/`, search: search ? `?${search}` : '' };
+        return {
+            pathname: n > 1 ? `/catalog/${cat.slug}/page/${n}/` : `/catalog/${cat.slug}/`,
+            search: search ? `?${search}` : '',
+        };
     };
     const pageWord = lang === 'ru' ? 'страница' : 'сторінка';
-    const seoPageSuffix = page > 1 ? ` — ${pageWord} ${page}` : '';
+    const seoTitleSuffix = page > 1 ? ` — ${pageWord} ${page}` : '';
+    const seoDescSuffix = page > 1 ? ` ${lang === 'ru' ? 'Страница' : 'Сторінка'} ${page}.` : '';
 
     const catTextEntry = textByCategory[cat.id];
     const TextComp = typeof catTextEntry === 'function' ? catTextEntry : (catTextEntry?.[lang] || catTextEntry?.ua || null);
@@ -241,9 +235,8 @@ export default function CategoryView({
     return (
         <>
             <SEO
-                title={`${cat.title[lang]} — ${t('catalog.title')}${seoPageSuffix}`}
-                description={`${cat.description[lang]}${seoPageSuffix}`}
-                query={pageQuery(page)}
+                title={`${cat.title[lang]} — ${t('catalog.title')}${seoTitleSuffix}`}
+                description={`${cat.description[lang]}${seoDescSuffix && !/[.!?]$/.test(cat.description[lang]) ? '.' : ''}${seoDescSuffix}`}
             />
 
             <HeroSection
