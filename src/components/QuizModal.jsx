@@ -169,12 +169,12 @@ export default function QuizModal({ isOpen, onClose }) {
                             </li> */}
                         </ul>
 
-                        <p className="quiz-prize">
+                        {/* <p className="quiz-prize">
                             🎁 {t(
                                 '10% знижки після відповіді на декілька питань',
                                 '10% скидки после ответа на несколько вопросов'
                             )}
-                        </p>
+                        </p> */}
 
                         <button type="button" className="quiz-btn quiz-btn--primary" onClick={goNext}>
                             {t('Дізнатися пропозицію', 'Узнать предложение')}
