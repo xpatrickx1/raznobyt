@@ -6,6 +6,7 @@ import { build } from 'vite';
 import crypto from 'crypto';
 import { injectCriticalCss } from './inject-critical-css.mjs';
 import { CATEGORY_PAGE_SIZE, getTotalPages } from '../src/lib/pagination.js';
+import { COLLECTIONS, getCollectionProducts } from '../src/data/collections.js';
 
 const DOMAIN = 'https://raznobyt.com';
 
@@ -68,6 +69,12 @@ async function generate() {
         pages.push({ url: `/catalog/${cat.slug}/`, component: 'CategoryPage', props: { slug: cat.slug } });
     }
 
+    // Сторінки-добірки (T-20261127-02): /catalog/<slug>/ з посиланнями на наявні картки; адреси — src/data/collections.js
+    for (const col of COLLECTIONS) {
+        if (categories.some(c => c.slug === col.slug)) throw new Error(`Collection slug clashes with category: ${col.slug}`);
+        pages.push({ url: `/catalog/${col.slug}/`, component: 'CategoryPage', props: { slug: col.slug } });
+    }
+
     // Сторінки пагінації категорій /catalog/<slug>/page/<N>/ (N ≥ 2) — окремі статичні файли
     // catalog/<slug>/page/<N>/index.html (SEO-ТЗ brief_web-developer_pagination-static). У sitemap не потрапляють.
     for (const cat of categories) {
@@ -78,6 +85,17 @@ async function generate() {
                 url: `/catalog/${cat.slug}/page/${n}/`,
                 component: 'CategoryPage',
                 props: { slug: cat.slug, page: n },
+                paginated: true,
+            });
+        }
+    }
+    for (const col of COLLECTIONS) {
+        const totalPages = getTotalPages(getCollectionProducts(col, products).length, CATEGORY_PAGE_SIZE);
+        for (let n = 2; n <= totalPages; n++) {
+            pages.push({
+                url: `/catalog/${col.slug}/page/${n}/`,
+                component: 'CategoryPage',
+                props: { slug: col.slug, page: n },
                 paginated: true,
             });
         }

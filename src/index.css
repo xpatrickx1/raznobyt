@@ -4726,3 +4726,113 @@ a.lang-btn {
     padding-left: 16px;
   }
 }
+/* ── Тексти хвилі 1, FAQ і добірки (T-20261127-02) ───────────────── */
+.seo-category-intro {
+  margin-bottom: 20px;
+  color: #333333;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.seo-category-text h2,
+.seo-category-faq h2 {
+  margin: 1.6em 0 0.6em;
+}
+
+.seo-category-text p,
+.seo-category-faq p {
+  margin: 0 0 1em;
+  line-height: 1.6;
+}
+
+.seo-table-wrap {
+  overflow-x: auto;
+  margin: 0 0 1.2em;
+}
+
+.seo-table-wrap table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 560px;
+}
+
+.seo-table-wrap th,
+.seo-table-wrap td {
+  border: 1px solid #e5e7eb;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.seo-table-wrap th {
+  background: #f6f6f4;
+  font-weight: 600;
+}
+
+.seo-category-faq {
+  margin-top: 2rem;
+}
+
+.seo-category-faq__item h3 {
+  font-size: 1rem;
+  margin: 1.2em 0 0.4em;
+}
+
+.catalog-collections-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  margin-top: 24px;
+  font-size: 0.9rem;
+}
+
+.catalog-collections-links__label {
+  color: #6b7280;
+}
+
+.catalog-collections-links__item {
+  text-decoration: underline;
+}
+
+.catalog-collections {
+  margin-top: 48px;
+}
+
+.catalog-collections__title {
+  margin-bottom: 16px;
+}
+
+.catalog-collections__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.catalog-collections__link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+}
+
+.catalog-collections__link:hover {
+  border-color: currentColor;
+}
+
+.catalog-collections__name {
+  font-weight: 600;
+}
+
+.catalog-collections__desc {
+  font-size: 0.875rem;
+  color: #6b7280;
+}

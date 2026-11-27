@@ -6,21 +6,28 @@ import SEO from '../components/SEO';
 import categories from '../data/categories.json';
 import products from '../data/products.js';
 import HeroSection from '../components/HeroSection';
+import { getSeoMeta } from '../data/seoMeta.js';
+import { COLLECTIONS, collectionPath } from '../data/collections.js';
 
 export default function Catalog() {
   const { lang, t } = useLang();
+
+  // title/H1/description: WORKSPACE/seo-specialist/T-20261116-03_meta.csv (T-20261127-02)
+  const seoMeta = getSeoMeta('/catalog/', lang);
 
   const getCategoryProductCount = (catId) =>
     products.filter(p => p.category === catId).length;
 
   return (
     <>
-      <SEO title={t('catalog.title')} description={lang === 'ru'
-        ? 'Каталог тканей для спецодежды, медицинской одежды, армии и других нужд.'
-        : 'Каталог тканин для спецодягу, медичного одягу, армії та інших потреб.'} />
+      <SEO title={seoMeta.title} description={seoMeta.description} />
 
       <HeroSection
-        title={t('catalog.title')}
+        title={seoMeta.h1}
+        breadcrumbs={[
+          { label: t('nav.home'), path: '/' },
+          { label: t('catalog.title') }
+        ]}
         className="category"
       // subtitle={lang === 'ua' ? 'Весь асортимент в одному місце' : 'Весь ассортимент в одном месте'}
       />
@@ -74,6 +81,23 @@ export default function Catalog() {
             );
           })}
         </div >
+
+        {/* Добірки за властивостями (сторінки-добірки, T-20261127-02) */}
+        <section className="catalog-collections" aria-labelledby="catalog-collections-title">
+          <h2 id="catalog-collections-title" className="catalog-collections__title">
+            {lang === 'ru' ? 'Подборки по свойствам' : 'Добірки за властивостями'}
+          </h2>
+          <ul className="catalog-collections__list">
+            {COLLECTIONS.map(c => (
+              <li key={c.id}>
+                <Link to={collectionPath(c.id)} className="catalog-collections__link">
+                  <span className="catalog-collections__name">{c.title[lang]}</span>
+                  <span className="catalog-collections__desc">{c.description[lang]}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div >
     </>
   );

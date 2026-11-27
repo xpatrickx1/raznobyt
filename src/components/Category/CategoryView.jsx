@@ -8,6 +8,13 @@ import HeroSection from '../HeroSection';
 import { getCompositionOption, getProductCompositionGroups } from '../../data/compositions.js';
 import { Link } from '../../i18n/router';
 import { CATEGORY_PAGE_SIZE, getTotalPages } from '../../lib/pagination';
+import { getSeoMeta } from '../../data/seoMeta.js';
+import { COLLECTIONS, collectionPath } from '../../data/collections.js';
+import { wave1Texts } from '../categoryText/wave1/index.js';
+import { CategoryIntro, CategoryTextAndFaq } from './CategoryRichText';
+
+// Категорії, з яких ведуть посилання на сторінки-добірки (SEO-ТЗ T-20261127-02, розд. 2)
+const CATEGORIES_LINKING_COLLECTIONS = ['industrial', 'fire'];
 
 const COLOR_MAP = {
     navy: '#1A3B6E', white: '#F0F0F0', khaki: '#7B7B4E', blue: '#2563EB',
@@ -229,18 +236,27 @@ export default function CategoryView({
     const seoTitleSuffix = page > 1 ? ` — ${pageWord} ${page}` : '';
     const seoDescSuffix = page > 1 ? ` ${lang === 'ru' ? 'Страница' : 'Сторінка'} ${page}.` : '';
 
-    const catTextEntry = textByCategory[cat.id];
+    // Тексти хвилі 1 (INTRO/TEXT/FAQ) мають пріоритет над старими текстами категорій
+    const richEntry = wave1Texts[cat.id]?.[lang] || null;
+    const catTextEntry = richEntry ? null : textByCategory[cat.id];
     const TextComp = typeof catTextEntry === 'function' ? catTextEntry : (catTextEntry?.[lang] || catTextEntry?.ua || null);
+
+    // SEO-метадані (title/H1/description) з ТЗ; якщо рядка немає — як раніше
+    const seoMeta = getSeoMeta(cat.kind === 'collection' ? `collection:${cat.id}` : `/catalog/${cat.slug}/`, lang);
+    const seoTitle = seoMeta ? seoMeta.title : `${cat.title[lang]} — ${t('catalog.title')}`;
+    const seoDescription = seoMeta ? seoMeta.description : cat.description[lang];
+    const h1 = seoMeta ? seoMeta.h1 : cat.title[lang];
+    const collectionLinks = CATEGORIES_LINKING_COLLECTIONS.includes(cat.id) ? COLLECTIONS : [];
 
     return (
         <>
             <SEO
-                title={`${cat.title[lang]} — ${t('catalog.title')}${seoTitleSuffix}`}
-                description={`${cat.description[lang]}${seoDescSuffix && !/[.!?]$/.test(cat.description[lang]) ? '.' : ''}${seoDescSuffix}`}
+                title={`${seoTitle}${seoTitleSuffix}`}
+                description={`${seoDescription}${seoDescSuffix && !/[.!?]$/.test(seoDescription) ? '.' : ''}${seoDescSuffix}`}
             />
 
             <HeroSection
-                title={cat.title[lang]}
+                title={h1}
                 breadcrumbs={[
                     { label: t('nav.home'), path: '/' },
                     { label: t('catalog.title'), path: '/catalog/' },
@@ -281,6 +297,9 @@ export default function CategoryView({
                     />
 
                     <div>
+                        {/* Вступ (лише сторінка 1) — над списком товарів */}
+                        {richEntry && page === 1 && <CategoryIntro entry={richEntry} lang={lang} />}
+
                         {/* Subcategory Pills */}
                         {SUBCATS.length > 0 && (
                             <div className="subcat-pills-bar">
@@ -445,8 +464,24 @@ export default function CategoryView({
                                 )}
                             </>
                         )}
+                        {/* Посилання на сторінки-добірки (з категорій industrial і fire-safety) */}
+                        {collectionLinks.length > 0 && (
+                            <nav className="catalog-collections-links" aria-label={lang === 'ru' ? 'Подборки по свойствам' : 'Добірки за властивостями'}>
+                                <span className="catalog-collections-links__label">{lang === 'ru' ? 'Подборки по свойствам:' : 'Добірки за властивостями:'}</span>
+                                {collectionLinks.map(c => (
+                                    <Link key={c.id} to={collectionPath(c.id)} className="catalog-collections-links__item">{c.title[lang]}</Link>
+                                ))}
+                            </nav>
+                        )}
                     </div>
                 </div>
+
+                {/* Тексти хвилі 1: текст під товарами + FAQ (лише сторінка 1) */}
+                {richEntry && page === 1 && (
+                    <div className="seo-text-section" style={{ marginTop: '3rem', paddingTop: '2rem', borderTop: '1px solid #e5e7eb', color: '#333333', fontSize: '0.875rem' }}>
+                        <CategoryTextAndFaq entry={richEntry} lang={lang} />
+                    </div>
+                )}
 
                 {/* SEO Text Section */}
                 {TextComp && page === 1 && (

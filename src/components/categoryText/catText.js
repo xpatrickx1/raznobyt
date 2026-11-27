@@ -2,8 +2,6 @@ import workwear from './workwear.jsx';
 import workwear_ru from './workwear_ru.jsx';
 import medical from './medical.jsx';
 import medical_ru from './medical_ru.jsx';
-import personal from './personal.jsx';
-import personal_ru from './personal_ru.jsx';
 import industrial from './industrial.jsx';
 import industrial_ru from './industrial_ru.jsx';
 import fire from './fire.jsx';
@@ -20,10 +18,7 @@ export const textByCategory = {
         ua: medical,
         ru: medical_ru
     },
-    personal: {
-        ua: personal,
-        ru: personal_ru
-    },
+    // personal (сфера послуг): текст замінено текстом хвилі 1 (categoryText/wave1, T-20261127-02)
     industrial: {
         ua: industrial,
         ru: industrial_ru

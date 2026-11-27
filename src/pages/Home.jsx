@@ -5,6 +5,7 @@ import { useLang } from '../i18n/LangContext';
 import Image from '../components/Image';
 import { getCategoryImage } from '../assets/utils/imageLoader.js';
 import SEO from '../components/SEO';
+import { getSeoMeta } from '../data/seoMeta.js';
 import ProductCard from '../components/ProductCard';
 import categories from '../data/categories.json';
 import products from '../data/products.js';
@@ -34,11 +35,10 @@ function Home() {
 
   return (
     <>
+      {/* title/description: WORKSPACE/seo-specialist/T-20261116-03_meta.csv (T-20261127-02); H1 — у слайдері, не змінювався */}
       <SEO
-        title={t('nav.home')}
-        description={lang === 'ru'
-          ? 'Качественные технические и специальные ткани для бизнеса. Рабочая одежда, медицинские ткани, армейские материалы.'
-          : 'Якісні технічні та спеціальні тканини для бізнесу. Робочий одяг, медичні тканини, армійські матеріали.'}
+        title={getSeoMeta('/', lang).title}
+        description={getSeoMeta('/', lang).description}
       />
 
       <HeroSlider onPriceClick={() => setIsPricePopupOpen(true)} />

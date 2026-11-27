@@ -2,9 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, useLocation, useSearchParams } from 'react-router-dom';
 import { Navigate, useNavigate } from '../i18n/router';
 import withRouter from '../lib/withRouter';
-import { getProductsByCategory } from '../lib/products';
-import staticProducts from '../data/products.js';
-import categories from '../data/categories.json';
+import { getListingBySlug, getListingProducts } from '../lib/listings';
 import CategoryView from '../components/Category/CategoryView';
 import NotFound from './NotFound';
 import { CATEGORY_PAGE_SIZE, getTotalPages } from '../lib/pagination';
@@ -15,9 +13,10 @@ function CategoryPage({ slug: externalSlug = null, page: externalPage = null }) 
   const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const slug = externalSlug ?? paramSlug;
-  const cat = categories.find(c => c.slug === slug);
+  // Категорія або добірка (T-20261127-02: сторінки-добірки з посиланнями на наявні картки)
+  const cat = getListingBySlug(slug);
   // Товари доступні синхронно, щоб вони потрапили в пререндерений HTML (SEO-ТЗ, завдання 4)
-  const [products, setProducts] = useState(() => (cat ? staticProducts.filter(p => p.category === cat.id) : []));
+  const [products, setProducts] = useState(() => getListingProducts(cat));
 
   // Redirect /catalog/:slug → /catalog/:slug/ (only relevant inside BrowserRouter)
   const expectedPath = `/catalog/${slug}/`;
@@ -34,17 +33,16 @@ function CategoryPage({ slug: externalSlug = null, page: externalPage = null }) 
   } else if (pageParam !== undefined) {
     if (pageParam === '1') return <Navigate to={expectedPath} replace />;
     const n = /^[1-9][0-9]*$/.test(pageParam) ? parseInt(pageParam, 10) : NaN;
-    const total = getTotalPages(staticProducts.filter(p => p.category === cat.id).length, CATEGORY_PAGE_SIZE);
+    const total = getTotalPages(getListingProducts(cat).length, CATEGORY_PAGE_SIZE);
     if (!(n >= 2 && n <= total)) return <NotFound />;
     page = n;
   }
 
   // eslint-disable-next-line react-hooks/rules-of-hooks
   useEffect(() => {
-    getProductsByCategory(cat.id)
-      .then(setProducts)
-      .catch((err) => console.error('Error fetching products:', err));
-  }, [cat.id]);
+    setProducts(getListingProducts(cat));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cat.slug]);
 
   // ── URL-driven filter state ──────────────────────────────────────────
   const getArray = (key) => {
