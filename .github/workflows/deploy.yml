@@ -24,7 +24,21 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Sync data (Google Sheets → JSON)
+      # Фото та файли, завантажені через CRM (у репозиторії їх немає), і згенеровані з них WebP:
+      # зберігаються між збірками, щоб не скачувати й не стискати їх щоразу заново.
+      - name: Prepare CRM media folders
+        run: mkdir -p public/images/products/crm public/images/generated/products/crm
+
+      - name: Restore CRM media cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            public/images/products/crm
+            public/images/generated/products/crm
+          key: crm-media-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: crm-media-
+
+      - name: Sync catalog (CRM → JSON + media)
         run: npm run sync
 
       - name: Generate optimized product images
@@ -56,3 +70,11 @@ jobs:
         with:
           path: lastmod-manifest.json
           key: lastmod-manifest-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Save CRM media cache
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            public/images/products/crm
+            public/images/generated/products/crm
+          key: crm-media-${{ github.run_id }}-${{ github.run_attempt }}

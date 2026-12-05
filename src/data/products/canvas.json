@@ -24,12 +24,14 @@
         {
           "color": "60996",
           "image": "http://raznobyt.com/images/products/KG 245/main/60996.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "64958",
           "image": "http://raznobyt.com/images/products/KG 245/64958.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -89,47 +91,56 @@
         {
           "color": "28",
           "image": "http://raznobyt.com/images/products/9060/main/28.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "1",
           "image": "http://raznobyt.com/images/products/9060/1.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "11",
           "image": "http://raznobyt.com/images/products/9060/11.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "51",
           "image": "http://raznobyt.com/images/products/9060/51.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "58",
           "image": "http://raznobyt.com/images/products/9060/58.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "69",
           "image": "http://raznobyt.com/images/products/9060/69.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "106",
           "image": "http://raznobyt.com/images/products/9060/106.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "1023",
           "image": "http://raznobyt.com/images/products/9060/1023.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "1252",
           "image": "http://raznobyt.com/images/products/9060/1252.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -187,37 +198,44 @@
         {
           "color": "25",
           "image": "http://raznobyt.com/images/products/CANVAS/main/25.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "00",
           "image": "http://raznobyt.com/images/products/CANVAS/00.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "02",
           "image": "http://raznobyt.com/images/products/CANVAS/02.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "03",
           "image": "http://raznobyt.com/images/products/CANVAS/03.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "31",
           "image": "http://raznobyt.com/images/products/CANVAS/31.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "48",
           "image": "http://raznobyt.com/images/products/CANVAS/48.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "69",
           "image": "http://raznobyt.com/images/products/CANVAS/69.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -258,8 +276,8 @@
       "http://raznobyt.com/images/products/6509/main/ANTHRACITE.jpg"
     ],
     "description": {
-      "ua": "60% бавовна, 40% поліестер  330г/м.кв ",
-      "ru": "60% хлопок, 40% полиестер  330г/м.кв "
+      "ua": "60% бавовна, 40% поліестер  330г/м.кв",
+      "ru": "60% хлопок, 40% полиестер  330г/м.кв"
     },
     "attributes": {
       "fabricType": "канвас",
@@ -269,7 +287,8 @@
         {
           "color": "ANTHRACITE",
           "image": "http://raznobyt.com/images/products/6509/main/ANTHRACITE.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -310,8 +329,8 @@
       "http://raznobyt.com/images/products/6527/main/NAVY.jpg"
     ],
     "description": {
-      "ua": "60% бавовна, 40% поліестер  330г/м.кв ",
-      "ru": "60% хлопок, 40% полиестер  330г/м.кв "
+      "ua": "60% бавовна, 40% поліестер  330г/м.кв",
+      "ru": "60% хлопок, 40% полиестер  330г/м.кв"
     },
     "attributes": {
       "fabricType": "канвас",
@@ -321,7 +340,8 @@
         {
           "color": "NAVY",
           "image": "http://raznobyt.com/images/products/6527/main/NAVY.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -362,8 +382,8 @@
       "http://raznobyt.com/images/products/6527EN/main/PEACOCK.jpg"
     ],
     "description": {
-      "ua": "60% бавовна, 40% поліестер  330г/м.кв ",
-      "ru": "60% хлопок, 40% полиестер  330г/м.кв "
+      "ua": "60% бавовна, 40% поліестер  330г/м.кв",
+      "ru": "60% хлопок, 40% полиестер  330г/м.кв"
     },
     "attributes": {
       "fabricType": "канвас",
@@ -373,7 +393,8 @@
         {
           "color": "PEACOCK",
           "image": "http://raznobyt.com/images/products/6527EN/main/PEACOCK.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -425,7 +446,8 @@
         {
           "color": "NAVY",
           "image": "http://raznobyt.com/images/products/22001/main/NAVY.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],

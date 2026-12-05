@@ -13,7 +13,7 @@
       "http://raznobyt.com/images/products/749.079/GREY.jpg"
     ],
     "description": {
-      "ua": "Флізелін для буз та суконь універсальний для всіх типів тканин 50% поліестр,  50% поліамід, 63 г/м.кв. ",
+      "ua": "Флізелін для буз та суконь універсальний для всіх типів тканин 50% поліестр,  50% поліамід, 63 г/м.кв.",
       "ru": "Флизелин для блуз и платьев, универсальний для всих типив тканин 50% полиестр,  50% полиамид, 63 г/м.кв."
     },
     "attributes": {
@@ -24,12 +24,14 @@
         {
           "color": "WHITE",
           "image": "http://raznobyt.com/images/products/749.079/main/WHITE.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "GREY",
           "image": "http://raznobyt.com/images/products/749.079/GREY.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -66,30 +68,16 @@
       "ru": "Флізелін 761/713"
     },
     "isNew": false,
-    "images": [
-      "http://raznobyt.com/images/products/761.713W/main/HITE.jpg",
-      "http://raznobyt.com/images/products/761.713W/GREY.jpg"
-    ],
+    "images": [],
     "description": {
-      "ua": "Флізелін низькоплавкий для делікатних тканин, шкіри  50% поліестр,  50% поліамід, 43 г/м.кв. ",
-      "ru": "Флизелин низкоплавкий для деликатних тканей, кожи  50% полиестр,  50% полиамид, 43 г/м.кв. "
+      "ua": "Флізелін низькоплавкий для делікатних тканин, шкіри  50% поліестр,  50% поліамід, 43 г/м.кв.",
+      "ru": "Флизелин низкоплавкий для деликатних тканей, кожи  50% полиестр,  50% полиамид, 43 г/м.кв."
     },
     "attributes": {
       "fabricType": "нетканий",
       "density": "43",
       "width": "90",
-      "colors": [
-        {
-          "color": "HITE",
-          "image": "http://raznobyt.com/images/products/761.713W/main/HITE.jpg",
-          "isMain": true
-        },
-        {
-          "color": "GREY",
-          "image": "http://raznobyt.com/images/products/761.713W/GREY.jpg",
-          "isMain": false
-        }
-      ],
+      "colors": [],
       "properties": [],
       "composition": {
         "cotton": 0,
@@ -139,7 +127,8 @@
         {
           "color": "WHITE",
           "image": "http://raznobyt.com/images/products/714.000/main/WHITE.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -181,7 +170,7 @@
       "http://raznobyt.com/images/products/747.077/GREY.jpg"
     ],
     "description": {
-      "ua": "Флізелін для буз та суконь універсальний Double Dot 50% поліестр,  50% поліамід, 37 г/м.кв. ",
+      "ua": "Флізелін для буз та суконь універсальний Double Dot 50% поліестр,  50% поліамід, 37 г/м.кв.",
       "ru": "Флизелин для блуз и платьев, универсальний Double Dot 50% полиестр,  50% полиамид, 37 г/м.кв."
     },
     "attributes": {
@@ -192,12 +181,14 @@
         {
           "color": "WHITE",
           "image": "http://raznobyt.com/images/products/747.077/main/WHITE.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "GREY",
           "image": "http://raznobyt.com/images/products/747.077/GREY.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -239,7 +230,7 @@
       "http://raznobyt.com/images/products/773.069/GREY.jpg"
     ],
     "description": {
-      "ua": "Флізелін для буз та суконь, армований нитками 100% поліестр, 36 г/м.кв. ",
+      "ua": "Флізелін для буз та суконь, армований нитками 100% поліестр, 36 г/м.кв.",
       "ru": "Флизелин для блуз и платьев, армированный нитквми 100% полиестр, 36 г/м.кв."
     },
     "attributes": {
@@ -250,12 +241,14 @@
         {
           "color": "WHITE",
           "image": "http://raznobyt.com/images/products/773.069/main/WHITE.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "GREY",
           "image": "http://raznobyt.com/images/products/773.069/GREY.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -297,8 +290,8 @@
       "http://raznobyt.com/images/products/335.052/GREY.jpg"
     ],
     "description": {
-      "ua": "Флізелін Dinamic Dot для проблемних тканин 50% поліестр,  50% поліамід, 35 г/м.кв. ",
-      "ru": "Флизелин Dinamic Dot для проблемных тканей 50% полиестр,  50% полиамид, 35 г/м.кв. "
+      "ua": "Флізелін Dinamic Dot для проблемних тканин 50% поліестр,  50% поліамід, 35 г/м.кв.",
+      "ru": "Флизелин Dinamic Dot для проблемных тканей 50% полиестр,  50% полиамид, 35 г/м.кв."
     },
     "attributes": {
       "fabricType": "нетканий",
@@ -308,12 +301,14 @@
         {
           "color": "WHITE",
           "image": "http://raznobyt.com/images/products/335.052/main/WHITE.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "GREY",
           "image": "http://raznobyt.com/images/products/335.052/GREY.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -366,12 +361,14 @@
         {
           "color": "WHITE",
           "image": "http://raznobyt.com/images/products/231.052/main/WHITE.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "GREY",
           "image": "http://raznobyt.com/images/products/231.052/GREY.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -423,7 +420,8 @@
         {
           "color": "WHITE",
           "image": "http://raznobyt.com/images/products/775.083/main/WHITE.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -465,7 +463,7 @@
     ],
     "description": {
       "ua": "Спанбонд не клейовий,  100% поліестр, 80 г/м.кв.",
-      "ru": "Спанбондне клеевой,  100% полиестр, 80 г/м.кв. "
+      "ru": "Спанбондне клеевой,  100% полиестр, 80 г/м.кв."
     },
     "attributes": {
       "fabricType": "нетканий",
@@ -475,7 +473,8 @@
         {
           "color": "WHITE",
           "image": "http://raznobyt.com/images/products/001.605 SPUNBOND/main/WHITE.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -527,7 +526,8 @@
         {
           "color": "WHITE",
           "image": "http://raznobyt.com/images/products/820.988/main/WHITE.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -579,7 +579,8 @@
         {
           "color": "WHITE",
           "image": "http://raznobyt.com/images/products/849.977/main/WHITE.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -631,7 +632,8 @@
         {
           "color": "WHITE",
           "image": "http://raznobyt.com/images/products/837.979/main/WHITE.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -683,7 +685,8 @@
         {
           "color": "WHITE",
           "image": "http://raznobyt.com/images/products/837.977/main/WHITE.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -735,7 +738,8 @@
         {
           "color": "WHITE",
           "image": "http://raznobyt.com/images/products/836.678/main/WHITE.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -787,7 +791,8 @@
         {
           "color": "WHITE",
           "image": "http://raznobyt.com/images/products/836.978/main/WHITE.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -839,7 +844,8 @@
         {
           "color": "WHITE",
           "image": "http://raznobyt.com/images/products/806.979/main/WHITE.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -891,7 +897,8 @@
         {
           "color": "WHITE",
           "image": "http://raznobyt.com/images/products/806.977/main/WHITE.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -944,12 +951,14 @@
         {
           "color": "WHITE",
           "image": "http://raznobyt.com/images/products/838.977/main/WHITE.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "GREY",
           "image": "http://raznobyt.com/images/products/838.977/GREY.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -992,7 +1001,7 @@
     ],
     "description": {
       "ua": "Дублерин рашель для піджаків та пальто, 80% віскоза, 20% поліамід, 65 г/м.кв",
-      "ru": "Дублерин рашель для пиджаков и пальто, 80% вискоза, 20% полиамид, 65 г/м.кв "
+      "ru": "Дублерин рашель для пиджаков и пальто, 80% вискоза, 20% полиамид, 65 г/м.кв"
     },
     "attributes": {
       "fabricType": "тканий",
@@ -1002,12 +1011,14 @@
         {
           "color": "WHITE",
           "image": "http://raznobyt.com/images/products/070.430/main/WHITE.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "BLACK",
           "image": "http://raznobyt.com/images/products/070.430/BLACK.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -1044,10 +1055,7 @@
       "ru": "Дублерин 081/452  верхній одяг"
     },
     "isNew": false,
-    "images": [
-      "http://raznobyt.com/images/products/81.452/main/WHITE.jpg",
-      "http://raznobyt.com/images/products/81.452/BLACK.jpg"
-    ],
+    "images": [],
     "description": {
       "ua": "Дублерин супереластичний для проблемних тканин, 100% поліестер, 65 г/м.кв",
       "ru": "Дублерин суперэластичный для проблемных тканей, 100% полиестер, 65 г/м.кв"
@@ -1056,18 +1064,7 @@
       "fabricType": "",
       "density": "65",
       "width": "150",
-      "colors": [
-        {
-          "color": "WHITE",
-          "image": "http://raznobyt.com/images/products/81.452/main/WHITE.jpg",
-          "isMain": true
-        },
-        {
-          "color": "BLACK",
-          "image": "http://raznobyt.com/images/products/81.452/BLACK.jpg",
-          "isMain": false
-        }
-      ],
+      "colors": [],
       "properties": [],
       "composition": {
         "cotton": 0,
@@ -1118,12 +1115,14 @@
         {
           "color": "WHITE",
           "image": "http://raznobyt.com/images/products/060.078/main/WHITE.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "BLACK",
           "image": "http://raznobyt.com/images/products/060.078/BLACK.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -1176,12 +1175,14 @@
         {
           "color": "WHITE",
           "image": "http://raznobyt.com/images/products/065.454/main/WHITE.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "BLACK",
           "image": "http://raznobyt.com/images/products/065.454/BLACK.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -1234,12 +1235,14 @@
         {
           "color": "WHITE",
           "image": "http://raznobyt.com/images/products/017.048/main/WHITE.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "BLACK",
           "image": "http://raznobyt.com/images/products/017.048/BLACK.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -1292,12 +1295,14 @@
         {
           "color": "WHITE",
           "image": "http://raznobyt.com/images/products/004.711/main/WHITE.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "BLACK",
           "image": "http://raznobyt.com/images/products/004.711/BLACK.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],

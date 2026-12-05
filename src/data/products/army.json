@@ -29,12 +29,14 @@
         {
           "color": "35227 OLIVE",
           "image": "http://raznobyt.com/images/products/Defender® M DM 9210/main/35227 OLIVE.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "35290 COYOT",
           "image": "http://raznobyt.com/images/products/Defender® M DM 9210/35290 COYOT.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -91,7 +93,8 @@
         {
           "color": "35268 (BLACK)",
           "image": "http://raznobyt.com/images/products/Defender® M DP 9180/main/35268 (BLACK).jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -148,7 +151,8 @@
         {
           "color": "35268 (BLACK)",
           "image": "http://raznobyt.com/images/products/Defender® M DP 9210/main/35268 (BLACK).jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -200,7 +204,8 @@
         {
           "color": "89250",
           "image": "http://raznobyt.com/images/products/XL 9300/main/89250.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -260,47 +265,56 @@
         {
           "color": "780 METAL",
           "image": "http://raznobyt.com/images/products/TR-55/main/780 METAL.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "730 RED",
           "image": "http://raznobyt.com/images/products/TR-55/730 RED.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "754 ROYAL BOX",
           "image": "http://raznobyt.com/images/products/TR-55/754 ROYAL BOX.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "757 NAVY",
           "image": "http://raznobyt.com/images/products/TR-55/757 NAVY.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "767 BOTTLE",
           "image": "http://raznobyt.com/images/products/TR-55/767 BOTTLE.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "778 CHOCOLATE",
           "image": "http://raznobyt.com/images/products/TR-55/778 CHOCOLATE.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "784 GREY",
           "image": "http://raznobyt.com/images/products/TR-55/784 GREY.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "794 BLACK",
           "image": "http://raznobyt.com/images/products/TR-55/794 BLACK.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "95689",
           "image": "http://raznobyt.com/images/products/TR-55/95689.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],

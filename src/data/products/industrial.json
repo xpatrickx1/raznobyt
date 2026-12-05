@@ -24,12 +24,14 @@
         {
           "color": "65576",
           "image": "http://raznobyt.com/images/products/BG 9030/main/65576.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "65615",
           "image": "http://raznobyt.com/images/products/BG 9030/65615.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -81,7 +83,8 @@
         {
           "color": "BLACK",
           "image": "http://raznobyt.com/images/products/BG 9035/main/BLACK.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -136,22 +139,26 @@
         {
           "color": "65613",
           "image": "http://raznobyt.com/images/products/BG 9045/main/65613.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "63805",
           "image": "http://raznobyt.com/images/products/BG 9045/63805.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "65576",
           "image": "http://raznobyt.com/images/products/BG 9045/65576.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "66935",
           "image": "http://raznobyt.com/images/products/BG 9045/66935.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -207,27 +214,32 @@
         {
           "color": "60662",
           "image": "http://raznobyt.com/images/products/BG 9500/main/60662.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "66777",
           "image": "http://raznobyt.com/images/products/BG 9500/66777.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "66907",
           "image": "http://raznobyt.com/images/products/BG 9500/66907.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "66935",
           "image": "http://raznobyt.com/images/products/BG 9500/66935.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "HV YELLOW",
           "image": "http://raznobyt.com/images/products/BG 9500/HV YELLOW.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -281,17 +293,20 @@
         {
           "color": "66935",
           "image": "http://raznobyt.com/images/products/9600/main/66935.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "63805",
           "image": "http://raznobyt.com/images/products/9600/63805.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "65576",
           "image": "http://raznobyt.com/images/products/9600/65576.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -343,7 +358,8 @@
         {
           "color": "40471",
           "image": "http://raznobyt.com/images/products/BD 011/main/40471.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -396,12 +412,14 @@
         {
           "color": "35344",
           "image": "http://raznobyt.com/images/products/BD 9311/main/35344.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "42134",
           "image": "http://raznobyt.com/images/products/BD 9311/42134.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -453,7 +471,8 @@
         {
           "color": "47240",
           "image": "http://raznobyt.com/images/products/KS 52/main/47240.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -549,7 +568,8 @@
         {
           "color": "89072",
           "image": "http://raznobyt.com/images/products/XA 9001/main/89072.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -602,12 +622,14 @@
         {
           "color": "42049",
           "image": "http://raznobyt.com/images/products/XB 9340/main/42049.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "42196",
           "image": "http://raznobyt.com/images/products/XB 9340/42196.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -659,7 +681,8 @@
         {
           "color": "89250",
           "image": "http://raznobyt.com/images/products/XL 9300/main/89250.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -713,17 +736,20 @@
         {
           "color": "89253",
           "image": "http://raznobyt.com/images/products/XL 9325/main/89253.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "89249",
           "image": "http://raznobyt.com/images/products/XL 9325/89249.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "89251",
           "image": "http://raznobyt.com/images/products/XL 9325/89251.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -775,7 +801,8 @@
         {
           "color": "89374",
           "image": "http://raznobyt.com/images/products/AV 9400/main/89374.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -827,7 +854,8 @@
         {
           "color": "89201",
           "image": "http://raznobyt.com/images/products/BV 9120/main/89201.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -879,7 +907,8 @@
         {
           "color": "NAVY",
           "image": "http://raznobyt.com/images/products/9129/NAVY.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -931,7 +960,8 @@
         {
           "color": "RED",
           "image": "http://raznobyt.com/images/products/NNT-1152/main/RED.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -983,7 +1013,8 @@
         {
           "color": "BLACK",
           "image": "http://raznobyt.com/images/products/VVT-2164/main/BLACK.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -1035,7 +1066,8 @@
         {
           "color": "GREY",
           "image": "http://raznobyt.com/images/products/NA 9350/main/GREY.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -1088,12 +1120,14 @@
         {
           "color": "60962",
           "image": "http://raznobyt.com/images/products/EG 9600/main/60962.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "60475",
           "image": "http://raznobyt.com/images/products/EG 9600/60475.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -1145,7 +1179,8 @@
         {
           "color": "BLACK",
           "image": "http://raznobyt.com/images/products/nakolinnuk/main/BLACK.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -1197,7 +1232,8 @@
         {
           "color": "65287",
           "image": "http://raznobyt.com/images/products/MK-9014/main/65287.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],

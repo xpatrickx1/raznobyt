@@ -36,3 +36,7 @@ lastmod-manifest.json
 # Local cache
 *.local
 .cache/
+
+# Media uploaded via CRM: downloaded by scripts/sync.js, cached in CI, never committed
+public/images/products/crm/
+public/images/generated/products/crm/

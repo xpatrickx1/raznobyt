@@ -1,8 +1,34 @@
+/**
+ * Sync catalog data and media from Raznobyt CRM.
+ *
+ *   CRM  GET /api/v1/catalog/export
+ *     -> public/products.json, src/data/products/<category>.json
+ *     -> public/images/products/<path>  (only new or changed files, verified by SHA-256)
+ *
+ * The output format is the same as the former Google Sheets sync, so pages,
+ * sitemap and <lastmod> hashes are unaffected by the change of source.
+ *
+ * Env:
+ *   CATALOG_API_URL      override the export URL
+ *   CATALOG_EXPORT_FILE  read the export from a local JSON file (offline testing; no downloads)
+ */
 import fs from "fs/promises";
-import { COMPOSITION_FIELDS, parseComposition } from "../config/composition.js";
+import { createHash } from "crypto";
+import path from "path";
+import { COMPOSITION_FIELDS } from "../config/composition.js";
 
-const SHEET_ID = "13NoI2T3HhTNghuSdgfsYEC20DuHVNENtc11pEkPd0q4";
+const CATALOG_API_URL =
+  process.env.CATALOG_API_URL || "https://crm.raznobyt.com/api/v1/catalog/export";
 
+// Site URLs of media files, exactly as the Google Sheets sync produced them.
+const IMAGE_URL_PREFIX = "http://raznobyt.com/images/products/";
+const VIDEO_URL_PREFIX = "https://raznobyt.com/images/products/";
+const PDF_URL_PREFIX = "http://raznobyt.com/images/products/";
+
+const MEDIA_ROOT = path.resolve("public/images/products");
+const DOWNLOAD_CONCURRENCY = 6;
+
+// Category order on the site (same as the former sheet order).
 const CATEGORYES = [
   'workwear',
   'medical',
@@ -21,261 +47,213 @@ const CATEGORYES = [
   'cordura'
 ];
 
-const fetchSheet = async (sheetName) => {
-  const url = `https://opensheet.elk.sh/${SHEET_ID}/${sheetName}`;
-  const res = await fetch(url, {
-    headers: {
-      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-    }
-  });
-  if (!res.ok) {
-    const errorText = await res.text().catch(() => "");
-    throw new Error(`HTTP error! status: ${res.status} for sheet ${sheetName}. Response: ${errorText}`);
-  }
-  const data = await res.json();
-
-  if (!Array.isArray(data)) {
-    console.error(`Received invalid JSON for sheet "${sheetName}":`, data);
-    throw new Error(`Data is not an array for sheet ${sheetName}`);
+async function loadExport() {
+  if (process.env.CATALOG_EXPORT_FILE) {
+    console.log(`📄 Reading catalog from ${process.env.CATALOG_EXPORT_FILE}`);
+    return JSON.parse(await fs.readFile(process.env.CATALOG_EXPORT_FILE, "utf8"));
   }
 
-  return data.map((row) => ({
-    ...row,
-    category: sheetName,
-  }));
-};
+  console.log(`🚀 Fetching catalog from ${CATALOG_API_URL}`);
+  let lastError;
 
-const slugs = new Set();
-
-// const slugify = (text = '') =>
-//   String(text)
-//     .trim()
-//     .toLowerCase()
-//     .replace(/\s+/g, '-')
-//     .replace(/[^a-z0-9-]/g, '')
-//     .replace(/-+/g, '-')
-//     .replace(/^-|-$/g, '');
-
-
-const slugify = (text = '') =>
-  String(text)
-    .trim()
-    .toLowerCase()
-    .replace(/([а-яіїєґ])\u0308/gi, '$1')
-    .replace(/а/gi, 'a')
-    .replace(/б/gi, 'b')
-    .replace(/в/gi, 'v')
-    .replace(/г/gi, 'h')
-    .replace(/ґ/gi, 'g')
-    .replace(/д/gi, 'd')
-    .replace(/е/gi, 'e')
-    .replace(/є/gi, 'ye')
-    .replace(/ж/gi, 'zh')
-    .replace(/з/gi, 'z')
-    .replace(/и/gi, 'y')
-    .replace(/і/gi, 'i')
-    .replace(/ї/gi, 'yi')
-    .replace(/й/gi, 'y')
-    .replace(/к/gi, 'k')
-    .replace(/л/gi, 'l')
-    .replace(/м/gi, 'm')
-    .replace(/н/gi, 'n')
-    .replace(/о/gi, 'o')
-    .replace(/п/gi, 'p')
-    .replace(/р/gi, 'r')
-    .replace(/с/gi, 's')
-    .replace(/т/gi, 't')
-    .replace(/у/gi, 'u')
-    .replace(/ф/gi, 'f')
-    .replace(/х/gi, 'kh')
-    .replace(/ц/gi, 'ts')
-    .replace(/ч/gi, 'ch')
-    .replace(/ш/gi, 'sh')
-    .replace(/щ/gi, 'shch')
-    .replace(/ь/gi, '')
-    .replace(/ю/gi, 'yu')
-    .replace(/я/gi, 'ya')
-    .replace(/ъ/gi, '')
-    .replace(/ы/gi, 'y')
-    .replace(/э/gi, 'e')
-    .replace(/ё/gi, 'yo')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-
-
-const parseColors = (colorsStr) => {
-  if (!colorsStr || colorsStr.trim() === "") return [];
-
-  // 1. Спробуємо JSON (старий формат)
-  // try {
-  //   const parsed = JSON.parse(colorsStr);
-  //   if (Array.isArray(parsed) && parsed.length > 0 && parsed[0].image) {
-  //     return parsed.map((c, idx) => {
-  //       const imgPath = c.image.trim();
-  //       const imageUrl = imgPath.startsWith("http")
-  //         ? imgPath
-  //         : `http://catalog.raznobyt.com/images/products/${imgPath}`;
-  //       return {
-  //         color: c.color || imgPath.replace(/\.[^.]+$/, ""),
-  //         image: imageUrl,
-  //         isMain: idx === 0,
-  //       };
-  //     });
-  //   }
-  // } catch (_) {
-  //   // не JSON — йдемо далі
-  // }
-
-  // 2. Новий формат: рядок з комами (шляхи до файлів)
-  return colorsStr.split(",").map((s, idx) => {
-    const path = s.trim();
-    if (!path) return null;
-
-    const parts = path.replace(/\\/g, "/").split("/");
-    const filename = parts[parts.length - 1];
-    const colorName = filename.replace(/\.[^.]+$/, ""); // ім'я файлу без розширення
-
-    const imageUrl = `http://raznobyt.com/images/products/${path}`;
-
-    return {
-      color: colorName,
-      image: imageUrl,
-      isMain: idx === 0,
-    };
-  }).filter(Boolean);
-};
-
-const parseVideos = (videoStr) => {
-  if (!videoStr || videoStr.trim() === "") return [];
-
-  return videoStr.split(",").map((s) => {
-    const path = s.trim();
-    if (!path) return null;
-    return `https://raznobyt.com/images/products/${path}`;
-  }).filter(Boolean);
-};
-
-const parsePdf = (pdfStr) => {
-  if (!pdfStr || pdfStr.trim() === "") return [];
-
-  return pdfStr.split(",").map((s) => {
-    const path = s.trim();
-    if (!path) return null;
-    return `http://raznobyt.com/images/products/${path}`;
-  }).filter(Boolean);
-};
-
-const parseSubcat = (subcatStr) => {
-  if (!subcatStr || typeof subcatStr !== "string") return undefined;
-  const items = subcatStr
-    .split(",")
-    .map((s) => s.trim().toLowerCase())
-    .filter(Boolean);
-  return items.length > 0 ? items : undefined;
-};
-
-async function main() {
-  console.log("🚀 Fetching data from Google Sheets...");
-
-  const makeUniqueSlug = (base, category) => {
-    let slug = base ? (category ? `${base}-${category}` : base) : `product-${category}`;
-
-    if (!slugs.has(slug)) {
-      slugs.add(slug);
-      return slug;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const res = await fetch(CATALOG_API_URL, { headers: { Accept: "application/json" } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } catch (err) {
+      lastError = err;
+      console.warn(`  ⚠️ Attempt ${attempt} failed: ${err.message}`);
+      await new Promise((r) => setTimeout(r, 2000 * attempt));
     }
+  }
 
-    let i = 2;
-    while (slugs.has(`${slug}-${i}`)) i += 1;
+  throw lastError;
+}
 
-    slug = `${slug}-${i}`;
-    slugs.add(slug);
-    return slug;
+/** Relative media path from the CRM; reject anything that could escape MEDIA_ROOT. */
+function safeMediaPath(p) {
+  if (typeof p !== "string" || p === "" || p.startsWith("/") || p.includes("\\")) return null;
+  if (p.split("/").some((seg) => seg === "" || seg === "." || seg === "..")) return null;
+  return p;
+}
+
+async function sha256File(file) {
+  try {
+    return createHash("sha256").update(await fs.readFile(file)).digest("hex");
+  } catch (err) {
+    if (err.code === "ENOENT") return null;
+    throw err;
+  }
+}
+
+function mediaUrl(baseUrl, relPath) {
+  const base = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
+  return base + relPath.split("/").map(encodeURIComponent).join("/");
+}
+
+/** Downloads media that is missing locally or whose SHA-256 differs from the CRM. */
+async function syncMedia(items, baseUrl, offline) {
+  const queue = [];
+
+  for (const { path: rel, hash } of items) {
+    const local = path.join(MEDIA_ROOT, rel);
+    const localHash = await sha256File(local);
+    if (localHash !== null && (!hash || localHash === hash)) continue;
+    queue.push({ rel, hash, local });
+  }
+
+  console.log(`🖼️  Media: ${items.length} referenced, ${queue.length} to download`);
+
+  if (offline) {
+    if (queue.length) {
+      console.warn(`  ⚠️ Offline mode: ${queue.length} files missing locally (not downloaded)`);
+    }
+    return;
+  }
+
+  let failed = 0;
+
+  const worker = async () => {
+    while (queue.length) {
+      const { rel, hash, local } = queue.shift();
+      try {
+        const res = await fetch(mediaUrl(baseUrl, rel));
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const type = res.headers.get("content-type") || "";
+        if (type.includes("text/html")) throw new Error("got HTML instead of a media file");
+
+        const buf = Buffer.from(await res.arrayBuffer());
+        const gotHash = createHash("sha256").update(buf).digest("hex");
+        if (hash && gotHash !== hash) throw new Error("SHA-256 mismatch");
+
+        await fs.mkdir(path.dirname(local), { recursive: true });
+        const tmp = `${local}.download`;
+        await fs.writeFile(tmp, buf);
+        await fs.rename(tmp, local);
+        console.log(`  ⬇️  ${rel}`);
+      } catch (err) {
+        failed++;
+        console.error(`  ❌ ${rel}: ${err.message}`);
+      }
+    }
   };
 
-  const products = [];
-  let totalRows = 0;
+  await Promise.all(Array.from({ length: DOWNLOAD_CONCURRENCY }, worker));
 
-  for (const sheetName of CATEGORYES) {
-    let data;
-    let attempts = 3;
-    while (attempts > 0) {
-      try {
-        data = await fetchSheet(sheetName);
-        break;
-      } catch (err) {
-        attempts--;
-        console.warn(`  ⚠️ Failed fetching "${sheetName}". Error: ${err.message}. Retrying... (attempts left: ${attempts})`);
-        if (attempts === 0) throw err;
-        await new Promise(resolve => setTimeout(resolve, 1500));
-      }
-    }
-    // 300ms delay to avoid rate limits
-    await new Promise(resolve => setTimeout(resolve, 300));
-
-    totalRows += data.length;
-
-    for (const row of data) {
-      // Пропускаємо порожні рядки або рядки без назви товару
-      if (!row.title || !String(row.title).trim()) {
-        console.log(`⏭️ Skipping empty row in sheet "${sheetName}"`);
-        continue;
-      }
-
-      const baseSlug = `tkan-${sheetName}-${slugify(row.title)}`;
-      const slug = makeUniqueSlug(baseSlug, '');
-      console.log(slug);
-
-      const subcat = parseSubcat(row.subcat);
-
-      products.push({
-        id: slug,
-        category: sheetName,
-        ...(subcat ? { subcat } : {}),
-        slug,
-        title: {
-          ua: row.title,
-          ru: row.title,
-        },
-        isNew: row.isNew === "true",
-        images: parseColors(row.images).map(c => c.image),
-        ...(row.video && row.video.trim() ? { videos: parseVideos(row.video) } : {}),
-        ...(row.pdf && row.pdf.trim() ? { pdfs: parsePdf(row.pdf) } : {}),
-        description: {
-          ua: row.desc_ua,
-          ru: row.desc_ru,
-        },
-        attributes: {
-          fabricType: row.fabricType,
-          density: row.density,
-          width: row.width || null,
-          colors: parseColors(row.images), // [{ color, image, isMain }]
-          properties: row.properties ? row.properties.split(",").map(s => s.trim()).filter(Boolean) : [],
-          composition: parseComposition(row),
-        },
-      });
-    }
+  if (failed) {
+    throw new Error(`${failed} media file(s) failed to download`);
   }
+}
 
-  console.log(`📦 Rows: ${totalRows}`);
+function toProduct(f) {
+  const colors = (f.colors || [])
+    .map((c) => ({ ...c, imagePath: safeMediaPath(c.imagePath) }))
+    .filter((c) => c.imagePath)
+    .map((c, idx) => ({
+      color: c.name,
+      image: IMAGE_URL_PREFIX + c.imagePath,
+      isMain: idx === 0,
+      inStock: c.inStock !== false,
+    }));
 
-  await fs.writeFile(
-    "public/products.json",
-    JSON.stringify(products, null, 2)
+  const files = (f.files || [])
+    .map((file) => ({ ...file, path: safeMediaPath(file.path) }))
+    .filter((file) => file.path);
+  const videos = files.filter((x) => x.kind === "video").map((x) => VIDEO_URL_PREFIX + x.path);
+  const pdfs = files.filter((x) => x.kind === "pdf").map((x) => PDF_URL_PREFIX + x.path);
+
+  const composition = Object.fromEntries(
+    COMPOSITION_FIELDS.map(({ key }) => {
+      const num = Number(f.composition?.[key]);
+      return [key, Number.isFinite(num) ? num : 0];
+    })
   );
 
-  // Write per-category JSON files
+  const subcat = Array.isArray(f.subcategories) && f.subcategories.length > 0
+    ? f.subcategories
+    : undefined;
+
+  return {
+    id: f.slug,
+    category: f.category,
+    ...(subcat ? { subcat } : {}),
+    slug: f.slug,
+    title: {
+      ua: f.title,
+      ru: f.title,
+    },
+    isNew: Boolean(f.isNew),
+    images: colors.map((c) => c.image),
+    ...(videos.length ? { videos } : {}),
+    ...(pdfs.length ? { pdfs } : {}),
+    description: {
+      ua: f.descriptionUa ?? "",
+      ru: f.descriptionRu ?? "",
+    },
+    attributes: {
+      fabricType: f.fabricType ?? "",
+      density: f.density ?? "",
+      width: f.width || null,
+      colors,
+      properties: Array.isArray(f.properties) ? f.properties : [],
+      composition,
+    },
+  };
+}
+
+async function main() {
+  const offline = Boolean(process.env.CATALOG_EXPORT_FILE);
+  const data = await loadExport();
+
+  if (!data || !Array.isArray(data.fabrics) || typeof data.mediaBaseUrl !== "string") {
+    throw new Error("Invalid catalog export format");
+  }
+
+  // Never publish an empty catalog because of a CRM/database problem.
+  if (data.fabrics.length === 0 && process.env.ALLOW_EMPTY_CATALOG !== "1") {
+    throw new Error("CRM returned an empty catalog; refusing to overwrite products.json");
+  }
+
+  const unknown = data.fabrics.filter((f) => !CATEGORYES.includes(f.category));
+  if (unknown.length) {
+    console.warn(`  ⚠️ Skipping ${unknown.length} fabric(s) with unknown category`);
+  }
+
+  const products = [];
+  for (const category of CATEGORYES) {
+    data.fabrics
+      .filter((f) => f.category === category)
+      .sort((a, b) => a.sortOrder - b.sortOrder || a.slug.localeCompare(b.slug))
+      .forEach((f) => products.push(toProduct(f)));
+  }
+
+  const media = [];
+  for (const f of data.fabrics) {
+    for (const c of f.colors || []) {
+      const p = safeMediaPath(c.imagePath);
+      if (p) media.push({ path: p, hash: c.imageHash || null });
+    }
+    for (const file of f.files || []) {
+      const p = safeMediaPath(file.path);
+      if (p) media.push({ path: p, hash: file.hash || null });
+    }
+  }
+  const uniqueMedia = [...new Map(media.map((m) => [m.path, m])).values()];
+
+  await syncMedia(uniqueMedia, data.mediaBaseUrl, offline);
+
+  console.log(`📦 Products: ${products.length}`);
+
+  await fs.writeFile("public/products.json", JSON.stringify(products, null, 2));
+
   const byCategory = {};
   for (const p of products) {
-    if (!byCategory[p.category]) byCategory[p.category] = [];
-    byCategory[p.category].push(p);
+    (byCategory[p.category] ??= []).push(p);
   }
 
   for (const [cat, items] of Object.entries(byCategory)) {
-    await fs.writeFile(
-      `src/data/products/${cat}.json`,
-      JSON.stringify(items, null, 2)
-    );
+    await fs.writeFile(`src/data/products/${cat}.json`, JSON.stringify(items, null, 2));
     console.log(`  📁 ${cat}.json (${items.length} products)`);
   }
 

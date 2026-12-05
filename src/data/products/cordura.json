@@ -23,7 +23,8 @@
         {
           "color": "BLUE",
           "image": "http://raznobyt.com/images/products/Seafild Technical/main/BLUE.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],

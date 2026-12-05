@@ -24,12 +24,14 @@
         {
           "color": "C1 (WT)",
           "image": "http://raznobyt.com/images/products/WASHED DENIM STRETCH/main/C1 (WT).jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "C4 (WT)",
           "image": "http://raznobyt.com/images/products/WASHED DENIM STRETCH/C4 (WT).jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -81,7 +83,8 @@
         {
           "color": "8",
           "image": "http://raznobyt.com/images/products/WASHED JEANS 9318/main/8.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -138,32 +141,38 @@
         {
           "color": "003",
           "image": "http://raznobyt.com/images/products/03928 DENIM STRETCH/main/003.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "15",
           "image": "http://raznobyt.com/images/products/03928 DENIM STRETCH/15.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "18",
           "image": "http://raznobyt.com/images/products/03928 DENIM STRETCH/18.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "54",
           "image": "http://raznobyt.com/images/products/03928 DENIM STRETCH/54.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "068",
           "image": "http://raznobyt.com/images/products/03928 DENIM STRETCH/068.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "108",
           "image": "http://raznobyt.com/images/products/03928 DENIM STRETCH/108.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -216,12 +225,14 @@
         {
           "color": "33221",
           "image": "http://raznobyt.com/images/products/T138/main/33221.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "33222",
           "image": "http://raznobyt.com/images/products/T138/33222.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -273,7 +284,8 @@
         {
           "color": "33245",
           "image": "http://raznobyt.com/images/products/T144/main/33245.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],

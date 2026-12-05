@@ -27,27 +27,32 @@
         {
           "color": "82",
           "image": "http://raznobyt.com/images/products/FLASH F1/main/82.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "03",
           "image": "http://raznobyt.com/images/products/FLASH F1/03.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "30",
           "image": "http://raznobyt.com/images/products/FLASH F1/30.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "114",
           "image": "http://raznobyt.com/images/products/FLASH F1/114.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "700",
           "image": "http://raznobyt.com/images/products/FLASH F1/700.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -99,7 +104,8 @@
         {
           "color": "А741",
           "image": "http://raznobyt.com/images/products/A741/main/А741.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -159,47 +165,56 @@
         {
           "color": "31549",
           "image": "http://raznobyt.com/images/products/A263/main/31549.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "19681",
           "image": "http://raznobyt.com/images/products/A263/19681.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "30915",
           "image": "http://raznobyt.com/images/products/A263/30915.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "31550",
           "image": "http://raznobyt.com/images/products/A263/31550.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "31552",
           "image": "http://raznobyt.com/images/products/A263/31552.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "32372",
           "image": "http://raznobyt.com/images/products/A263/32372.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "32374",
           "image": "http://raznobyt.com/images/products/A263/32374.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "32375",
           "image": "http://raznobyt.com/images/products/A263/32375.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "33753",
           "image": "http://raznobyt.com/images/products/A263/33753.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -255,27 +270,32 @@
         {
           "color": "1021",
           "image": "http://raznobyt.com/images/products/9327/main/1021.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "7",
           "image": "http://raznobyt.com/images/products/9327/7.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "9",
           "image": "http://raznobyt.com/images/products/9327/9.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "434",
           "image": "http://raznobyt.com/images/products/9327/434.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "1121",
           "image": "http://raznobyt.com/images/products/9327/1121.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -332,32 +352,38 @@
         {
           "color": "00",
           "image": "http://raznobyt.com/images/products/LINEN VISCOSE/main/00.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "02",
           "image": "http://raznobyt.com/images/products/LINEN VISCOSE/02.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "03",
           "image": "http://raznobyt.com/images/products/LINEN VISCOSE/03.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "25",
           "image": "http://raznobyt.com/images/products/LINEN VISCOSE/25.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "33",
           "image": "http://raznobyt.com/images/products/LINEN VISCOSE/33.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "52",
           "image": "http://raznobyt.com/images/products/LINEN VISCOSE/52.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -453,7 +479,8 @@
         {
           "color": "B128",
           "image": "http://raznobyt.com/images/products/B128/main/B128.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -506,12 +533,14 @@
         {
           "color": "18286",
           "image": "http://raznobyt.com/images/products/0873/main/18286.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "18284",
           "image": "http://raznobyt.com/images/products/0873/18284.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],

@@ -23,7 +23,8 @@
         {
           "color": "9",
           "image": "http://raznobyt.com/images/products/fleece-4459/main/9.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -79,27 +80,32 @@
         {
           "color": "8",
           "image": "http://raznobyt.com/images/products/fleece-4796/main/8.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "28",
           "image": "http://raznobyt.com/images/products/fleece-4796/28.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "50",
           "image": "http://raznobyt.com/images/products/fleece-4796/50.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "68",
           "image": "http://raznobyt.com/images/products/fleece-4796/68.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "2119",
           "image": "http://raznobyt.com/images/products/fleece-4796/2119.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -162,62 +168,74 @@
         {
           "color": "050",
           "image": "http://raznobyt.com/images/products/fleece-22105/main/050.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "007",
           "image": "http://raznobyt.com/images/products/fleece-22105/007.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "008",
           "image": "http://raznobyt.com/images/products/fleece-22105/008.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "016",
           "image": "http://raznobyt.com/images/products/fleece-22105/016.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "027",
           "image": "http://raznobyt.com/images/products/fleece-22105/027.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "028",
           "image": "http://raznobyt.com/images/products/fleece-22105/028.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "051",
           "image": "http://raznobyt.com/images/products/fleece-22105/051.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "052",
           "image": "http://raznobyt.com/images/products/fleece-22105/052.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "053",
           "image": "http://raznobyt.com/images/products/fleece-22105/053.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "054",
           "image": "http://raznobyt.com/images/products/fleece-22105/054.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "068",
           "image": "http://raznobyt.com/images/products/fleece-22105/068.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "069",
           "image": "http://raznobyt.com/images/products/fleece-22105/069.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -269,7 +287,8 @@
         {
           "color": "063",
           "image": "http://raznobyt.com/images/products/fleece-09112/main/063.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -323,17 +342,20 @@
         {
           "color": "48",
           "image": "http://raznobyt.com/images/products/fleece-POLAR FLEECE/main/48.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "03",
           "image": "http://raznobyt.com/images/products/fleece-POLAR FLEECE/03.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         },
         {
           "color": "17",
           "image": "http://raznobyt.com/images/products/fleece-POLAR FLEECE/17.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
@@ -386,12 +408,14 @@
         {
           "color": "ROYAL",
           "image": "http://raznobyt.com/images/products/Fleece with membrane/main/ROYAL.jpg",
-          "isMain": true
+          "isMain": true,
+          "inStock": true
         },
         {
           "color": "RED",
           "image": "http://raznobyt.com/images/products/Fleece with membrane/RED.jpg",
-          "isMain": false
+          "isMain": false,
+          "inStock": true
         }
       ],
       "properties": [],
