@@ -6,7 +6,7 @@ export const SITE_URL = 'https://raznobyt.com';
 
 const OG_LOCALE = { ua: 'uk_UA', ru: 'ru_UA' };
 
-export default function SEO({ title, description, noindex = false, brandSuffix = true }) {
+export default function SEO({ title, description, noindex = false, brandSuffix = true, image = null }) {
     const { lang } = useLang();
     const { pathname } = useLocation();
     const siteName = 'Різнобит';
@@ -22,10 +22,11 @@ export default function SEO({ title, description, noindex = false, brandSuffix =
             <html lang={HTML_LANG[lang]} />
             <title>{fullTitle}</title>
             {description && <meta name="description" content={description} />}
-            {noindex && <meta name="robots" content="noindex" />}
+            {noindex && <meta name="robots" content="noindex, follow" />}
             <meta property="og:title" content={fullTitle} />
             {description && <meta property="og:description" content={description} />}
             <meta property="og:type" content="website" />
+            {image && <meta property="og:image" content={/^https?:\/\//.test(image) ? image : SITE_URL + image} />}
             <meta property="og:url" content={canonical} />
             <meta property="og:locale" content={OG_LOCALE[lang]} />
             <meta property="og:locale:alternate" content={OG_LOCALE[lang === 'ru' ? 'ua' : 'ru']} />

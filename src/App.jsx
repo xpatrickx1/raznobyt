@@ -16,6 +16,7 @@ import Delivery from './pages/Delivery';
 import Blog from './pages/Blog';
 import News from './pages/News';
 import NotFound from './pages/NotFound';
+import ArticlePage from './pages/ArticlePage';
 import './index.css';
 
 // Всі шляхи зі слешем в кінці
@@ -35,6 +36,11 @@ const ROUTES = {
     { path: '/catalog/:slug/', element: <CategoryPage /> },
     { path: '/catalog/:slug/page/:page/', element: <CategoryPage /> },
     { path: '/catalog/:category/:slug/', element: <ProductPage /> },
+    // Блог і новини (SEO-ТЗ blog-news): списки з пагінацією та сторінки статей
+    { path: '/blog/page/:page/', element: <Blog /> },
+    { path: '/news/page/:page/', element: <News /> },
+    { path: '/blog/:slug/', element: <ArticlePage section="blog" /> },
+    { path: '/news/:slug/', element: <ArticlePage section="news" /> },
   ],
 };
 

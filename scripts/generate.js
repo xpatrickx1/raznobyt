@@ -9,6 +9,7 @@ import { CATEGORY_PAGE_SIZE, getTotalPages } from '../src/lib/pagination.js';
 import { COLLECTIONS, getCollectionProducts } from '../src/data/collections.js';
 import { buildStructuredData, LOGO_PATH } from './structured-data.js';
 import { buildRedirectsHtaccess } from './redirects.js';
+import { prepareArticles, getSectionArticles, ARTICLES_PAGE_SIZE, ARTICLE_SECTIONS } from '../src/lib/articles.js';
 
 const DOMAIN = 'https://raznobyt.com';
 
@@ -102,6 +103,31 @@ async function generate() {
             });
         }
     }
+
+    // Блог і новини (SEO-ТЗ blog-news): дані — src/data/articles.json
+    const articles = prepareArticles(
+        JSON.parse(fs.readFileSync(path.resolve(root, 'src/data/articles.json'), 'utf-8')),
+        { onInvalid: (a, errors) => console.warn(`⚠ Article skipped (${a?.section}/${a?.slug}): ${errors.join(', ')}`) },
+    );
+    for (const section of ARTICLE_SECTIONS) {
+        const list = getSectionArticles(articles, section);
+        // Порожній розділ — noindex, follow і поза sitemap; з першою публікацією — у sitemap
+        const listPage = pages.find(p => p.url === `/${section}/`);
+        if (list.length === 0) listPage.noindex = true;
+        const totalPages = getTotalPages(list.length, ARTICLES_PAGE_SIZE);
+        for (let n = 2; n <= totalPages; n++) {
+            pages.push({ url: `/${section}/page/${n}/`, component: listPage.component, props: { page: n }, paginated: true });
+        }
+        for (const a of list) {
+            pages.push({
+                url: `/${section}/${a.slug}/`,
+                component: 'ArticlePage',
+                props: { section, slug: a.slug, article: a },
+                lastmodDate: a.dateModified,
+            });
+        }
+    }
+    console.log(`Articles: ${articles.length}`);
 
     for (const prod of products) {
         const cat = categories.find(c => c.id === prod.category);
@@ -203,7 +229,7 @@ async function generate() {
 
     // Сторінки sitemap: без 404, пагінації /page/N/ і карток без категорії (/catalog/unknown/)
     const sitemapPages = pages
-        .filter(page => page.url !== '/404/' && !page.paginated && !page.url.includes('/catalog/unknown/'));
+        .filter(page => page.url !== '/404/' && !page.paginated && !page.noindex && !page.url.includes('/catalog/unknown/'));
 
     // <lastmod>: дата лишається, доки хеш значущого вмісту сторінки не змінився.
     // Реєстр lastmod-manifest.json лежить у корені проєкту (не в dist/, на сайт не потрапляє);
@@ -224,7 +250,9 @@ async function generate() {
         const keepPrev = prev && prev.hash === hash
             && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+00:00$/.test(prev.lastmod)
             && prev.lastmod <= buildTime;
-        lastmodManifest[page.url] = { hash, lastmod: keepPrev ? prev.lastmod : buildTime };
+        // Статті: lastmod = dateModified із даних статті
+        const lastmod = page.lastmodDate ? `${page.lastmodDate}T00:00:00+00:00` : (keepPrev ? prev.lastmod : buildTime);
+        lastmodManifest[page.url] = { hash, lastmod };
     }
     fs.writeFileSync(manifestPath, JSON.stringify(lastmodManifest, null, 1));
     console.log('✓ Updated lastmod-manifest.json');

@@ -272,7 +272,7 @@
           "color": "730 RED",
           "image": "http://raznobyt.com/images/products/TR-55/730 RED.jpg",
           "isMain": false,
-          "inStock": true
+          "inStock": false
         },
         {
           "color": "754 ROYAL BOX",

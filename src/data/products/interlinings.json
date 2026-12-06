@@ -68,7 +68,10 @@
       "ru": "Флізелін 761/713"
     },
     "isNew": false,
-    "images": [],
+    "images": [
+      "http://raznobyt.com/images/products/crm/tkan-interlinings-flizelin-761-713/hite-709ec155.jpg",
+      "http://raznobyt.com/images/products/crm/tkan-interlinings-flizelin-761-713/grey-a506a091.jpg"
+    ],
     "description": {
       "ua": "Флізелін низькоплавкий для делікатних тканин, шкіри  50% поліестр,  50% поліамід, 43 г/м.кв.",
       "ru": "Флизелин низкоплавкий для деликатних тканей, кожи  50% полиестр,  50% полиамид, 43 г/м.кв."
@@ -77,7 +80,20 @@
       "fabricType": "нетканий",
       "density": "43",
       "width": "90",
-      "colors": [],
+      "colors": [
+        {
+          "color": "WHITE",
+          "image": "http://raznobyt.com/images/products/crm/tkan-interlinings-flizelin-761-713/hite-709ec155.jpg",
+          "isMain": true,
+          "inStock": true
+        },
+        {
+          "color": "GREY",
+          "image": "http://raznobyt.com/images/products/crm/tkan-interlinings-flizelin-761-713/grey-a506a091.jpg",
+          "isMain": false,
+          "inStock": true
+        }
+      ],
       "properties": [],
       "composition": {
         "cotton": 0,
@@ -1055,7 +1071,10 @@
       "ru": "Дублерин 081/452  верхній одяг"
     },
     "isNew": false,
-    "images": [],
+    "images": [
+      "http://raznobyt.com/images/products/crm/tkan-interlinings-dubleryn-081-452-verkhniy-odyah/white-8016962b.jpg",
+      "http://raznobyt.com/images/products/crm/tkan-interlinings-dubleryn-081-452-verkhniy-odyah/black-378d3025.jpg"
+    ],
     "description": {
       "ua": "Дублерин супереластичний для проблемних тканин, 100% поліестер, 65 г/м.кв",
       "ru": "Дублерин суперэластичный для проблемных тканей, 100% полиестер, 65 г/м.кв"
@@ -1064,7 +1083,20 @@
       "fabricType": "",
       "density": "65",
       "width": "150",
-      "colors": [],
+      "colors": [
+        {
+          "color": "WHITE",
+          "image": "http://raznobyt.com/images/products/crm/tkan-interlinings-dubleryn-081-452-verkhniy-odyah/white-8016962b.jpg",
+          "isMain": true,
+          "inStock": true
+        },
+        {
+          "color": "BLACK",
+          "image": "http://raznobyt.com/images/products/crm/tkan-interlinings-dubleryn-081-452-verkhniy-odyah/black-378d3025.jpg",
+          "isMain": false,
+          "inStock": true
+        }
+      ],
       "properties": [],
       "composition": {
         "cotton": 0,

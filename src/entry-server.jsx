@@ -18,6 +18,7 @@ import Delivery from './pages/Delivery';
 import Blog from './pages/Blog';
 import News from './pages/News';
 import NotFound from './pages/NotFound';
+import ArticlePage from './pages/ArticlePage';
 
 const COMPONENT_MAP = {
     Home,
@@ -30,7 +31,8 @@ const COMPONENT_MAP = {
     Delivery,
     Blog,
     News,
-    NotFound
+    NotFound,
+    ArticlePage
 };
 
 export async function render(url, componentName, props = {}) {

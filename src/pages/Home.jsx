@@ -17,6 +17,9 @@ import Trust from '../components/Home/Trust';
 import Reviews from '../components/Reviews';
 import Hww from '../components/Hww';
 import FAQ from '../components/FAQ';
+import ArticleCard from '../components/Articles/ArticleCard';
+import { ARTICLES } from '../data/articles-data.js';
+import { getSectionArticles } from '../lib/articles.js';
 
 import canvasAll from '../assets/images/canvas.webp';
 
@@ -30,6 +33,7 @@ const WHY_ICONS = [
 function Home() {
   const { lang, t } = useLang();
   const featured = products.slice(0, 4);
+  const latestPosts = getSectionArticles(ARTICLES, 'blog').slice(0, 3);
   const whyItems = t('home.whyUsItems');
   const [isPricePopupOpen, setIsPricePopupOpen] = useState(false);
 
@@ -157,6 +161,21 @@ function Home() {
       </section>
 
       <Reviews />
+
+      {/* 3 останні статті блогу (SEO-ТЗ blog-news, Б.6); блок з'являється з першою статтею */}
+      {latestPosts.length > 0 && (
+        <section className="section home-articles">
+          <div className="container">
+            <h2 className="section-title">{lang === 'ru' ? 'Статьи' : 'Статті'}</h2>
+            <div className="blog-grid">
+              {latestPosts.map(a => (
+                <ArticleCard key={a.slug} article={a} lang={lang} readMore={t('blog.readMore')} headingLevel="h3" />
+              ))}
+            </div>
+            <p style={{ marginTop: 20 }}><Link to="/blog/">{lang === 'ru' ? 'Все статьи' : 'Усі статті'} →</Link></p>
+          </div>
+        </section>
+      )}
 
       <FAQ />
 

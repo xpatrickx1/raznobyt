@@ -12,6 +12,8 @@ import { getSeoMeta } from '../../data/seoMeta.js';
 import { COLLECTIONS, collectionPath } from '../../data/collections.js';
 import { wave1Texts } from '../categoryText/wave1/index.js';
 import { CategoryIntro, CategoryTextAndFaq } from './CategoryRichText';
+import { ARTICLES } from '../../data/articles-data.js';
+import { getArticlesForCategory, articlePath, getArticleText } from '../../lib/articles.js';
 
 // Категорії, з яких ведуть посилання на сторінки-добірки (SEO-ТЗ T-20261127-02, розд. 2)
 const CATEGORIES_LINKING_COLLECTIONS = ['industrial', 'fire'];
@@ -247,6 +249,8 @@ export default function CategoryView({
     const seoDescription = seoMeta ? seoMeta.description : cat.description[lang];
     const h1 = seoMeta ? seoMeta.h1 : cat.title[lang];
     const collectionLinks = CATEGORIES_LINKING_COLLECTIONS.includes(cat.id) ? COLLECTIONS : [];
+    // «Корисно знати»: статті блогу, у яких указано цю категорію/добірку (SEO-ТЗ blog-news, Б.6)
+    const usefulArticles = getArticlesForCategory(ARTICLES, cat.id);
 
     return (
         <>
@@ -481,6 +485,17 @@ export default function CategoryView({
                     <div className="seo-text-section" style={{ marginTop: '3rem', paddingTop: '2rem', borderTop: '1px solid #e5e7eb', color: '#333333', fontSize: '0.875rem' }}>
                         <CategoryTextAndFaq entry={richEntry} lang={lang} />
                     </div>
+                )}
+
+                {usefulArticles.length > 0 && page === 1 && (
+                    <section className="useful-articles" aria-labelledby="useful-articles-title">
+                        <h2 id="useful-articles-title">{lang === 'ru' ? 'Полезно знать' : 'Корисно знати'}</h2>
+                        <ul>
+                            {usefulArticles.map(a => (
+                                <li key={a.slug}><Link to={articlePath(a)}>{getArticleText(a, lang).title}</Link></li>
+                            ))}
+                        </ul>
+                    </section>
                 )}
 
                 {/* SEO Text Section */}

@@ -4,6 +4,7 @@
 // offers (ціна/наявність) НЕ виводиться: рішення CEO 06.12 — ціни на сайті не показуємо.
 // FAQPage на категоріях генерує React-компонент (CategoryRichText) — тут не чіпається.
 import { formatComposition } from '../src/data/compositions.js';
+import { getArticleText } from '../src/lib/articles.js';
 
 export const LOGO_PATH = '/logo.png'; // копіюється з src/assets/images/logo.png у dist при збірці
 
@@ -126,6 +127,28 @@ function product(prod, appHtml, domain, pageUrl, lang) {
     return data;
 }
 
+// BlogPosting (блог) / NewsArticle (новини) — SEO-ТЗ blog-news, Б.4
+function article(a, appHtml, domain, pageUrl, lang) {
+    const text = getArticleText(a, lang);
+    const h1 = String(appHtml).match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+    const data = {
+        '@context': 'https://schema.org',
+        '@type': a.section === 'news' ? 'NewsArticle' : 'BlogPosting',
+        '@id': `${domain}${pageUrl}#article`,
+        headline: h1 ? decode(h1[1]) : text.h1,
+        description: text.description,
+        datePublished: a.datePublished,
+        dateModified: a.dateModified,
+        inLanguage: lang === 'ru' ? 'ru' : 'uk',
+        author: { '@id': `${domain}/#organization` },
+        publisher: { '@id': `${domain}/#organization` },
+        mainEntityOfPage: { '@type': 'WebPage', '@id': domain + pageUrl },
+    };
+    const img = a.cover ? (/^https?:\/\//i.test(a.cover) ? a.cover : absUrl(domain, a.cover)) : null;
+    if (img) data.image = [img];
+    return data;
+}
+
 // Повертає рядок із <script type="application/ld+json"> для сторінки (або '')
 export function buildStructuredData({ page, appHtml, domain }) {
     const { url, component, props = {}, lang } = page;
@@ -136,6 +159,9 @@ export function buildStructuredData({ page, appHtml, domain }) {
     } else {
         const crumbs = parseBreadcrumbs(appHtml);
         if (crumbs) blocks.push(breadcrumbList(crumbs, domain, url));
+    }
+    if (component === 'ArticlePage' && props.article) {
+        blocks.push(article(props.article, appHtml, domain, url, lang));
     }
     if (component === 'ProductPage' && props.initialProduct) {
         const p = product(props.initialProduct, appHtml, domain, url, lang);
