@@ -36,6 +36,22 @@ export const getCompositionOption = (id) => {
     return COMPOSITION_OPTIONS.find(o => o.id === id);
 };
 
+/**
+ * Composition keys that only mark presence (value 1), shown by name without %.
+ * All other keys are percentages (e.g. "1% Антистатична", "1% Спандекс").
+ * Must match CATALOG_COMPOSITION_FLAGS in the CRM API and the CRM form.
+ */
+export const FLAG_KEYS = new Set([
+    'OWR',
+    'Modacrylic/Lyocell/Static-Control™',
+    'Nomex®/Kevlar®/Anti-Static',
+    'Nomex®/Para-Aramid/p140',
+    'PBI®/Kevlar®/Antistatic',
+    'Lenzing FR®/Aramid',
+    'Para-aramid/Solid polymer coating',
+    'FR Rayon/пара-арамід/поліамід/антистатик',
+]);
+
 export const getCompositionParts = (compObj, lang) => {
     if (!compObj) return [];
     if (typeof compObj === 'string') return [compObj];
@@ -46,8 +62,7 @@ export const getCompositionParts = (compObj, lang) => {
             const opt = COMPOSITION_OPTIONS.find(o => o.id === key || (typeof o.id === 'string' && o.id.toLowerCase() === key.toLowerCase()));
             let name = opt ? (lang === 'ua' ? opt.label : opt.labelRu) : key;
 
-            if (key.toUpperCase() === 'OWR') return `${name}`;
-            if (Number(value) === 1 && key !== 'antistatic') return `${name}`;
+            if (key.toUpperCase() === 'OWR' || FLAG_KEYS.has(key)) return `${name}`;
             return `${value}%\u00A0${name}`;
         });
 };
