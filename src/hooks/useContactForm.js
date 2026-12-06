@@ -1,16 +1,19 @@
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { isValidPhone } from '../assets/utils/phone-mask.js';
 
 export default function useContactForm() {
     const [status, setStatus] = useState(null);
     const [sending, setSending] = useState(false);
+    // Anti-spam: the server rejects forms "filled in" faster than a person could.
+    const startedAt = useRef(Date.now());
 
     const submitForm = async ({
         phone,
         message = 'Не вказано',
         name = 'Не вказано',
-        product = ''
+        product = '',
+        website = ''
     }) => {
         if (!isValidPhone(phone)) {
             setStatus({
@@ -40,6 +43,10 @@ export default function useContactForm() {
             formData.set('utm_source', params.get('utm_source') || '');
             formData.set('utm_medium', params.get('utm_medium') || '');
             formData.set('utm_campaign', params.get('utm_campaign') || '');
+
+            // Anti-spam fields: honeypot (must stay empty) and time spent on the form.
+            formData.set('website', website || '');
+            formData.set('form_elapsed', String(Date.now() - startedAt.current));
 
             const response = await fetch('/api/contact.php', {
                 method: 'POST',

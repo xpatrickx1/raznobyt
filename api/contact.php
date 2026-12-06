@@ -16,9 +16,91 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     respond(['success' => false, 'message' => 'Method not allowed'], 405);
 }
 
-// Honeypot anti-spam
+/* -------------------------------------------------------------------------- */
+/* Anti-spam                                                                  */
+/* Bots get a normal "success" answer, so they do not adapt; nothing is sent  */
+/* to the CRM or by email. Every rejection is logged with its reason.         */
+/* -------------------------------------------------------------------------- */
+
+function reject_spam(string $reason): void
+{
+    error_log(sprintf(
+        '[raznobyt-contact] spam rejected (%s) ip=%s',
+        $reason,
+        $_SERVER['REMOTE_ADDR'] ?? '-'
+    ));
+
+    respond([
+        'success' => true,
+        'message' => 'Заявку успішно відправлено',
+    ]);
+}
+
+/** Max $limit submissions per IP within $window seconds (file-based, outside the web root). */
+function rate_limit_exceeded(int $limit, int $window): bool
+{
+    $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
+    if ($ip === '') {
+        return false;
+    }
+
+    $dir = dirname(__DIR__, 2) . '/contact-rate-limit';
+    if (!is_dir($dir) && !@mkdir($dir, 0700, true) && !is_dir($dir)) {
+        error_log('[raznobyt-contact] rate limit storage unavailable');
+        return false; // never block real visitors because of a storage problem
+    }
+
+    $file = $dir . '/' . hash('sha256', $ip) . '.json';
+    $handle = @fopen($file, 'c+');
+    if ($handle === false) {
+        return false;
+    }
+
+    flock($handle, LOCK_EX);
+    $now = time();
+    $times = json_decode((string) stream_get_contents($handle), true);
+    $times = array_values(array_filter(
+        is_array($times) ? $times : [],
+        static fn ($t) => is_int($t) && $t > $now - $window
+    ));
+
+    $exceeded = count($times) >= $limit;
+    if (!$exceeded) {
+        $times[] = $now;
+    }
+
+    ftruncate($handle, 0);
+    rewind($handle);
+    fwrite($handle, json_encode($times));
+    flock($handle, LOCK_UN);
+    fclose($handle);
+
+    return $exceeded;
+}
+
+// 1. Honeypot: hidden field that people never fill in.
 if (!empty($_POST['website'])) {
-    respond(['success' => true]);
+    reject_spam('honeypot');
+}
+
+// 2. The site's form always reports how long it was open; bots posting directly do not.
+//    Until the date below, pages opened before the update (old JavaScript without
+//    form_elapsed) are still accepted, but only if the other checks pass; then strict.
+$formElapsed = $_POST['form_elapsed'] ?? null;
+$hasFormElapsed = is_string($formElapsed) && preg_match('/^\d{1,10}$/', $formElapsed) === 1;
+
+if (!$hasFormElapsed) {
+    if (gmdate('Y-m-d') >= '2026-12-13') {
+        reject_spam('no form_elapsed');
+    }
+    error_log('[raznobyt-contact] legacy form without form_elapsed ip=' . ($_SERVER['REMOTE_ADDR'] ?? '-'));
+} elseif ((int) $formElapsed < 3000) {
+    reject_spam('too fast: ' . $formElapsed . 'ms');
+}
+
+// 3. No more than 5 submissions from one IP in 10 minutes.
+if (rate_limit_exceeded(5, 600)) {
+    reject_spam('rate limit');
 }
 
 // Private configuration
@@ -40,6 +122,12 @@ $referrer = trim($_POST['referrer'] ?? 'Прямий перехід або не�
 $utmSource = trim($_POST['utm_source'] ?? '');
 $utmMedium = trim($_POST['utm_medium'] ?? '');
 $utmCampaign = trim($_POST['utm_campaign'] ?? '');
+
+// 4. Phone must match the site's mask: +38 (0XX) XXX-XX-XX = 12 digits starting with 380.
+$phoneDigits = preg_replace('/\D+/', '', $contact);
+if (!preg_match('/^380\d{9}$/', (string) $phoneDigits)) {
+    reject_spam('invalid phone: ' . mb_substr($contact, 0, 40));
+}
 
 if ($name === '' || $contact === '' || $message === '') {
     respond([

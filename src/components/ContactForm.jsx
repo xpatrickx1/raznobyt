@@ -60,7 +60,8 @@ export default function ContactForm({ withMessage = true }) {
         const success = await submitForm({
             name: formData.get('name'),
             phone,
-            message: formData.get('message') || 'Не вказано'
+            message: formData.get('message') || 'Не вказано',
+            website: formData.get('website') || ''
         });
 
         if (success) {

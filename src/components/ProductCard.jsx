@@ -145,8 +145,10 @@ export default function ProductCard({ product }) {
                     c.image ? (
                       <span
                         key={idx}
-                        className="color-thumb-wrap color-thumb-wrap--card"
-                        title={colorName(c)}
+                        className={`color-thumb-wrap color-thumb-wrap--card${c.inStock === false ? ' color-thumb-wrap--out' : ''}`}
+                        title={c.inStock === false
+                          ? `${colorName(c)} — ${lang === 'ru' ? 'нет в наличии' : 'немає в наявності'}`
+                          : colorName(c)}
                       >
                         <img
                           src={

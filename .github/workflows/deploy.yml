@@ -4,9 +4,12 @@ on:
   push:
     branches:
       - master
-  schedule:
-    - cron: "0 */6 * * *" # кожні 6 годин
-  workflow_dispatch:
+  workflow_dispatch: # також кнопка «Опублікувати на сайті» в CRM
+
+# Не запускати дві публікації одночасно: друга чекає завершення першої.
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
 
 jobs:
   deploy:

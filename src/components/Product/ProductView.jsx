@@ -111,6 +111,9 @@ export default function ProductView({ product, related = [] }) {
 
     const colors = product?.attributes?.colors || [];
     const colorName = (c) => typeof c === 'string' ? c : (c.color ?? '');
+    // Колір, якого немає в наявності (з CRM): показуємо, але з позначкою.
+    const isOutOfStock = (c) => typeof c === 'object' && c?.inStock === false;
+    const outOfStockLabel = lang === 'ru' ? 'нет в наличии' : 'немає в наявності';
 
     const productTitle = (typeof product?.title === 'object'
         ? (product.title?.[lang] || product.title?.ua || product.title?.ru)
@@ -121,9 +124,11 @@ export default function ProductView({ product, related = [] }) {
         : '';
 
     const activeImagePath = (product?.images || [])[activeImg] || '';
-    const colorCode = activeImagePath
-        ? activeImagePath.split('/').pop().replace(/\.[^.]+$/, '')
-        : '';
+    // Назва кольору — з даних каталогу; ім'я файлу фото лише як запасний варіант.
+    const activeColor = colors.find((c) => typeof c === 'object' && c.image === activeImagePath);
+    const colorCode = activeColor
+        ? colorName(activeColor)
+        : (activeImagePath ? activeImagePath.split('/').pop().replace(/\.[^.]+$/, '') : '');
 
     const densityVal = product?.attributes?.density
         ? (String(product.attributes.density).includes('г/м')
@@ -214,7 +219,11 @@ export default function ProductView({ product, related = [] }) {
                 <span className="color-thumbs-row">
                     {colors.map((c, idx) => (
                         c.image ? (
-                            <span key={idx} className={`color-thumb-wrap${c.image === activeImagePath ? ' active' : ''}`} data-tooltip={colorName(c)}>
+                            <span
+                                key={idx}
+                                className={`color-thumb-wrap${c.image === activeImagePath ? ' active' : ''}${isOutOfStock(c) ? ' color-thumb-wrap--out' : ''}`}
+                                data-tooltip={isOutOfStock(c) ? `${colorName(c)} — ${outOfStockLabel}` : colorName(c)}
+                            >
                                 <img
                                     src={getProductImage(c.image)}
                                     alt={colorName(c)}
@@ -231,7 +240,7 @@ export default function ProductView({ product, related = [] }) {
                             </span>
                         ) : (
                             <span key={idx} className="color-text-wrap" style={{ marginRight: '6px' }}>
-                                {colorName(c)}{idx < colors.length - 1 ? ',' : ''}
+                                {colorName(c)}{isOutOfStock(c) ? ` (${outOfStockLabel})` : ''}{idx < colors.length - 1 ? ',' : ''}
                             </span>
                         )
                     ))}
@@ -440,6 +449,9 @@ export default function ProductView({ product, related = [] }) {
                                     <p style={{ fontSize: 13, color: 'var(--c-text-muted)', marginBottom: 14 }}>
                                         {lang === 'ua' ? 'Колір' : 'Цвет'}:{' '}
                                         <strong style={{ color: 'var(--c-text)', letterSpacing: '0.04em' }}>{colorCode}</strong>
+                                        {activeColor && isOutOfStock(activeColor) && (
+                                            <span className="color-out-note"> — {outOfStockLabel}</span>
+                                        )}
                                     </p>
                                 )}
 
