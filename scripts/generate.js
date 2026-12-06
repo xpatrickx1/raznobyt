@@ -7,6 +7,8 @@ import crypto from 'crypto';
 import { injectCriticalCss } from './inject-critical-css.mjs';
 import { CATEGORY_PAGE_SIZE, getTotalPages } from '../src/lib/pagination.js';
 import { COLLECTIONS, getCollectionProducts } from '../src/data/collections.js';
+import { buildStructuredData, LOGO_PATH } from './structured-data.js';
+import { buildRedirectsHtaccess } from './redirects.js';
 
 const DOMAIN = 'https://raznobyt.com';
 
@@ -153,6 +155,10 @@ async function generate() {
                 );
             }
 
+            // JSON-LD: Organization/WebSite (головна), BreadcrumbList, Product (SEO-ТЗ structured-data)
+            const ldJson = buildStructuredData({ page, appHtml, domain: DOMAIN });
+            if (ldJson) html = html.replace('</head>', `    ${ldJson}\n</head>`);
+
             let targetDir = path.join(root, 'dist');
             if (url !== '/') {
                 targetDir = path.join(root, 'dist', url.endsWith('/') ? url.slice(0, -1) : url);
@@ -258,6 +264,14 @@ Sitemap: ${DOMAIN}/sitemap.xml
 `;
     fs.writeFileSync(path.join(root, 'dist', 'robots.txt'), robots);
     console.log('✓ Generated robots.txt');
+
+    // Логотип для розмітки Organization (стабільна адреса без хешу)
+    fs.copyFileSync(path.resolve(root, 'src/assets/images/logo.png'), path.join(root, 'dist', LOGO_PATH.slice(1)));
+    console.log(`✓ Copied logo → ${LOGO_PATH}`);
+
+    // 301-переадресації старих адрес (SEO-ТЗ brief_web-developer_404-redirects): dist/.htaccess
+    fs.writeFileSync(path.join(root, 'dist', '.htaccess'), buildRedirectsHtaccess(DOMAIN));
+    console.log('✓ Generated .htaccess (301 redirects)');
 
     fs.rmSync(path.resolve(root, 'dist-server'), { recursive: true, force: true });
     console.log('SSG complete!');
