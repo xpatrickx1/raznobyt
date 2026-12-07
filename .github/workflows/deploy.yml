@@ -5,6 +5,14 @@ on:
     branches:
       - master
   workflow_dispatch: # також кнопка «Опублікувати на сайті» в CRM
+    inputs:
+      deploy_method:
+        description: "Спосіб заливки: archive — швидкий (zip + _deploy/unpack.php), ftp — старий, файл за файлом"
+        type: choice
+        options:
+          - archive
+          - ftp
+        default: archive
 
 # Не запускати дві публікації одночасно: друга чекає завершення першої.
 concurrency:
@@ -58,7 +66,48 @@ jobs:
       - name: Build project
         run: npm run build
 
+      # Швидкий деплой: змінені файли одним архівом по FTP, розпаковка на сервері (deploy/unpack.php).
+      # Запуск із push і з кнопки CRM іде цим шляхом; deploy_method=ftp — запасний старий спосіб.
+      - name: Deploy via archive
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.deploy_method != 'ftp' }}
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS }}
+          FTP_PATH: ${{ secrets.FTP_PATH }}
+          FTP_DEPLOY_INBOX: ${{ secrets.FTP_DEPLOY_INBOX }}
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+          UNPACK_URL: https://raznobyt.com/_deploy/unpack.php
+        run: |
+          set -euo pipefail
+          # Шлях від кореня FTP (/...) у curl пишеться як %2F...
+          ftp_url() { local p="$1"; if [[ "$p" == /* ]]; then p="%2F${p#/}"; fi; echo "ftp://${FTP_HOST}/${p}"; }
+          STATE=".ftp-deploy-sync-state.json"
+
+          echo "⬇️  Стан сервера"
+          curl --fail -sS --user "${FTP_USER}:${FTP_PASS}" -o server-state.json "$(ftp_url "${FTP_PATH}${STATE}")"
+
+          node scripts/deploy-pack.mjs --dist dist --server-state server-state.json --out deploy-out --run "${GITHUB_RUN_ID}${GITHUB_RUN_ATTEMPT}"
+
+          while read -r NAME HASH; do
+            [ -z "$NAME" ] && continue
+            echo "⬆️  ${NAME}"
+            curl --fail -sS --ftp-create-dirs --user "${FTP_USER}:${FTP_PASS}" \
+              -T "deploy-out/${NAME}" "$(ftp_url "${FTP_DEPLOY_INBOX}${NAME}")"
+            echo "📂 Розпаковка ${NAME}"
+            curl --fail-with-body -sS --max-time 330 -X POST "$UNPACK_URL" \
+              -H "X-Deploy-Key: ${DEPLOY_KEY}" -H "Content-Type: application/json" \
+              -d "{\"archive\":\"${NAME}\",\"sha256\":\"${HASH}\"}"
+            echo
+          done < deploy-out/archives.txt
+
+          echo "📝 Новий стан сервера"
+          curl --fail -sS --user "${FTP_USER}:${FTP_PASS}" \
+            -Q "-RNFR ${STATE}.uploading" -Q "-RNTO ${STATE}" \
+            -T deploy-out/state.json "$(ftp_url "${FTP_PATH}${STATE}.uploading")"
+
       - name: Deploy via FTP
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_method == 'ftp' }}
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_HOST }}
