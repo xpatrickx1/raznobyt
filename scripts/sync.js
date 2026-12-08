@@ -5,17 +5,27 @@
  *     -> public/products.json, src/data/products/<category>.json
  *     -> public/images/products/<path>  (only new or changed files, verified by SHA-256)
  *
+ *   CRM  GET /api/v1/blog/export   (published blog articles and news)
+ *     -> src/data/articles.json  (format: src/lib/articles.js)
+ *     -> public/images/blog/<path>  (covers and images in the text, verified by SHA-256)
+ *   JPG/PNG are referenced as .webp: scripts/optimize-images.js makes the .webp and the
+ *   build removes JPG/PNG originals from dist/images.
+ *
  * The output format is the same as the former Google Sheets sync, so pages,
  * sitemap and <lastmod> hashes are unaffected by the change of source.
  *
  * Env:
  *   CATALOG_API_URL      override the export URL
  *   CATALOG_EXPORT_FILE  read the export from a local JSON file (offline testing; no downloads)
+ *   BLOG_API_URL         override the blog export URL
+ *   BLOG_EXPORT_FILE     read the blog export from a local JSON file (offline testing);
+ *                        with CATALOG_EXPORT_FILE but without this, articles are left as they are
  */
 import fs from "fs/promises";
 import { createHash } from "crypto";
 import path from "path";
 import { COMPOSITION_FIELDS } from "../config/composition.js";
+import { validateArticle } from "../src/lib/articles.js";
 
 const CATALOG_API_URL =
   process.env.CATALOG_API_URL || "https://crm.raznobyt.com/api/v1/catalog/export";
@@ -25,7 +35,13 @@ const IMAGE_URL_PREFIX = "http://raznobyt.com/images/products/";
 const VIDEO_URL_PREFIX = "https://raznobyt.com/images/products/";
 const PDF_URL_PREFIX = "http://raznobyt.com/images/products/";
 
+const BLOG_API_URL =
+  process.env.BLOG_API_URL || "https://crm.raznobyt.com/api/v1/blog/export";
+
 const MEDIA_ROOT = path.resolve("public/images/products");
+const BLOG_MEDIA_ROOT = path.resolve("public/images/blog");
+const BLOG_SITE_PREFIX = "/images/blog/";
+const ARTICLES_FILE = "src/data/articles.json";
 const DOWNLOAD_CONCURRENCY = 6;
 
 // Category order on the site (same as the former sheet order).
@@ -47,18 +63,18 @@ const CATEGORYES = [
   'cordura'
 ];
 
-async function loadExport() {
-  if (process.env.CATALOG_EXPORT_FILE) {
-    console.log(`📄 Reading catalog from ${process.env.CATALOG_EXPORT_FILE}`);
-    return JSON.parse(await fs.readFile(process.env.CATALOG_EXPORT_FILE, "utf8"));
+async function loadExport(url = CATALOG_API_URL, file = process.env.CATALOG_EXPORT_FILE, label = "catalog") {
+  if (file) {
+    console.log(`📄 Reading ${label} from ${file}`);
+    return JSON.parse(await fs.readFile(file, "utf8"));
   }
 
-  console.log(`🚀 Fetching catalog from ${CATALOG_API_URL}`);
+  console.log(`🚀 Fetching ${label} from ${url}`);
   let lastError;
 
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      const res = await fetch(CATALOG_API_URL, { headers: { Accept: "application/json" } });
+      const res = await fetch(url, { headers: { Accept: "application/json" } });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.json();
     } catch (err) {
@@ -93,17 +109,17 @@ function mediaUrl(baseUrl, relPath) {
 }
 
 /** Downloads media that is missing locally or whose SHA-256 differs from the CRM. */
-async function syncMedia(items, baseUrl, offline) {
+async function syncMedia(items, baseUrl, offline, root = MEDIA_ROOT, label = "Media") {
   const queue = [];
 
   for (const { path: rel, hash } of items) {
-    const local = path.join(MEDIA_ROOT, rel);
+    const local = path.join(root, rel);
     const localHash = await sha256File(local);
     if (localHash !== null && (!hash || localHash === hash)) continue;
     queue.push({ rel, hash, local });
   }
 
-  console.log(`🖼️  Media: ${items.length} referenced, ${queue.length} to download`);
+  console.log(`🖼️  ${label}: ${items.length} referenced, ${queue.length} to download`);
 
   if (offline) {
     if (queue.length) {
@@ -202,6 +218,96 @@ function toProduct(f) {
   };
 }
 
+/* -------------------------------------------------------------------------- */
+/* Blog articles and news                                                      */
+/* -------------------------------------------------------------------------- */
+
+/** Site path of a blog image; JPG/PNG become .webp (made by optimize-images.js). */
+function blogSitePath(rel) {
+  return BLOG_SITE_PREFIX + rel.replace(/\.(jpe?g|png)$/i, ".webp");
+}
+
+/** In the text, the CRM inserts /images/blog/<path>.<ext>; point JPG/PNG to the .webp. */
+function blogBodyToWebp(body) {
+  return String(body ?? "").replace(
+    /(\/images\/blog\/[A-Za-z0-9_\-\/]+)\.(jpe?g|png)\b/gi,
+    "$1.webp"
+  );
+}
+
+function blogTexts(t) {
+  return {
+    title: String(t?.title ?? ""),
+    h1: String(t?.h1 ?? ""),
+    description: String(t?.description ?? ""),
+    excerpt: String(t?.excerpt ?? ""),
+    body: blogBodyToWebp(t?.body),
+    faq: Array.isArray(t?.faq) ? t.faq : [],
+  };
+}
+
+function toArticle(a) {
+  const coverPath = safeMediaPath(a.cover?.path);
+
+  return {
+    section: a.section,
+    slug: a.slug,
+    datePublished: a.datePublished,
+    ...(a.dateModified ? { dateModified: a.dateModified } : {}),
+    ...(coverPath ? { cover: blogSitePath(coverPath) } : {}),
+    categories: Array.isArray(a.categories) ? a.categories : [],
+    bodyFormat: "markdown",
+    ua: blogTexts(a.ua),
+    ru: blogTexts(a.ru),
+  };
+}
+
+async function syncArticles() {
+  const blogFile = process.env.BLOG_EXPORT_FILE;
+
+  if (process.env.CATALOG_EXPORT_FILE && !blogFile) {
+    console.log("📝 Offline mode without BLOG_EXPORT_FILE: articles left as they are");
+    return;
+  }
+
+  const data = await loadExport(BLOG_API_URL, blogFile, "articles");
+
+  // A broken answer must fail the build, not publish the site without articles.
+  if (
+    !data ||
+    !Array.isArray(data.articles) ||
+    !Array.isArray(data.media) ||
+    typeof data.mediaBaseUrl !== "string"
+  ) {
+    throw new Error("Invalid blog export format");
+  }
+  if (data.sitePrefix && data.sitePrefix !== BLOG_SITE_PREFIX) {
+    throw new Error(`Unexpected blog sitePrefix: ${data.sitePrefix}`);
+  }
+
+  const articles = [];
+  for (const raw of data.articles) {
+    const article = toArticle(raw);
+    const errors = validateArticle(article);
+    if (errors.length) {
+      console.warn(`  ⚠️ Skipping article ${raw?.section}/${raw?.slug}: ${errors.join(", ")}`);
+      continue;
+    }
+    articles.push(article);
+  }
+
+  const media = data.media
+    .map((m) => ({ path: safeMediaPath(m?.path), hash: m?.hash || null }))
+    .filter((m) => m.path);
+  const uniqueMedia = [...new Map(media.map((m) => [m.path, m])).values()];
+
+  await syncMedia(uniqueMedia, data.mediaBaseUrl, Boolean(blogFile), BLOG_MEDIA_ROOT, "Blog media");
+
+  await fs.writeFile(ARTICLES_FILE, JSON.stringify(articles, null, 2) + "\n");
+  const count = (s) => articles.filter((a) => a.section === s).length;
+  console.log(`📝 Articles: blog ${count("blog")}, news ${count("news")} → ${ARTICLES_FILE}`);
+}
+
 async function main() {
   const offline = Boolean(process.env.CATALOG_EXPORT_FILE);
   const data = await loadExport();
@@ -258,6 +364,8 @@ async function main() {
   }
 
   console.log("✅ products.json and per-category files updated");
+
+  await syncArticles();
 }
 
 main().catch((err) => {

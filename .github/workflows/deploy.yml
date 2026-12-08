@@ -35,10 +35,10 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      # Фото та файли, завантажені через CRM (у репозиторії їх немає), і згенеровані з них WebP:
+      # Фото та файли, завантажені через CRM (у репозиторії їх немає), картинки блогу і згенеровані з них WebP:
       # зберігаються між збірками, щоб не скачувати й не стискати їх щоразу заново.
       - name: Prepare CRM media folders
-        run: mkdir -p public/images/products/crm public/images/generated/products/crm
+        run: mkdir -p public/images/products/crm public/images/generated/products/crm public/images/blog
 
       - name: Restore CRM media cache
         uses: actions/cache/restore@v4
@@ -46,10 +46,11 @@ jobs:
           path: |
             public/images/products/crm
             public/images/generated/products/crm
+            public/images/blog
           key: crm-media-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: crm-media-
 
-      - name: Sync catalog (CRM → JSON + media)
+      - name: Sync catalog and blog (CRM → JSON + media)
         run: npm run sync
 
       - name: Generate optimized product images
@@ -129,4 +130,5 @@ jobs:
           path: |
             public/images/products/crm
             public/images/generated/products/crm
+            public/images/blog
           key: crm-media-${{ github.run_id }}-${{ github.run_attempt }}
