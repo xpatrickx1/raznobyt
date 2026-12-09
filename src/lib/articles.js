@@ -13,6 +13,7 @@
 //   "bodyFormat": "markdown",                  // "markdown" (за замовчуванням) або "html"
 //   "draft": false,                            // true — не публікувати
 //   "ua": { "title": "...", "h1": "...", "description": "...", "excerpt": "...", "body": "...",
+//           "coverText": "Флізелін *чи* дублерин?",   // необов'язково: текст на обкладинці, *слово* — акцент
 //           "faq": [{ "q": "...", "a": "..." }] },
 //   "ru": { ...те самі поля... }
 // }
@@ -77,6 +78,7 @@ export function getArticleText(a, lang) {
         h1: t.h1,
         description: t.description,
         excerpt: t.excerpt || t.description,
+        coverText: String(t.coverText || '').trim(),
         bodyHtml: a.bodyFormat === 'html' ? String(t.body) : renderMarkdown(t.body),
         faq: (Array.isArray(t.faq) ? t.faq : [])
             .filter(f => f && String(f.q || '').trim() && String(f.a || '').trim())

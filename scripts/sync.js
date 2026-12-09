@@ -241,6 +241,8 @@ function blogTexts(t) {
     h1: String(t?.h1 ?? ""),
     description: String(t?.description ?? ""),
     excerpt: String(t?.excerpt ?? ""),
+    // «Текст на обкладинці» (необов'язково; *слово* — акцент). Назва поля в експорті CRM: coverText
+    coverText: String(t?.coverText ?? ""),
     body: blogBodyToWebp(t?.body),
     faq: Array.isArray(t?.faq) ? t.faq : [],
   };

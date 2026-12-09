@@ -10,7 +10,7 @@ export default function ArticleCard({ article, lang, readMore, headingLevel = 'h
         <article className="blog-card">
             {article.cover && (
                 <Link to={path} className="blog-card__img-wrap" tabIndex={-1} aria-hidden="true">
-                    <img src={article.cover} alt="" className="blog-card__img" loading="lazy" />
+                    <img src={article.cover} alt={text.h1} className="blog-card__img" loading="lazy" />
                 </Link>
             )}
             <div className="blog-card__body">
