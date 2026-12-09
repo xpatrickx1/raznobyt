@@ -120,7 +120,12 @@ function mediaUrl(baseUrl, relPath) {
 }
 
 /** Downloads media that is missing locally or whose SHA-256 differs from the CRM. */
-async function syncMedia(items, baseUrl, offline, root = MEDIA_ROOT, label = "Media") {
+/**
+ * Downloads new/changed media. Returns the paths that failed.
+ * skipFailed: report failures instead of failing the build (documents: one bad file
+ * must not block publishing the whole site).
+ */
+async function syncMedia(items, baseUrl, offline, root = MEDIA_ROOT, label = "Media", { skipFailed = false } = {}) {
   const queue = [];
 
   for (const { path: rel, hash } of items) {
@@ -140,6 +145,7 @@ async function syncMedia(items, baseUrl, offline, root = MEDIA_ROOT, label = "Me
   }
 
   let failed = 0;
+  const failedPaths = [];
 
   const worker = async () => {
     while (queue.length) {
@@ -173,6 +179,7 @@ async function syncMedia(items, baseUrl, offline, root = MEDIA_ROOT, label = "Me
         console.log(`  ⬇️  ${rel}`);
       } catch (err) {
         failed++;
+        failedPaths.push(rel);
         console.error(`  ❌ ${rel}: ${err.message}`);
       }
     }
@@ -180,6 +187,10 @@ async function syncMedia(items, baseUrl, offline, root = MEDIA_ROOT, label = "Me
 
   await Promise.all(Array.from({ length: DOWNLOAD_CONCURRENCY }, worker));
 
+  if (failed && skipFailed) {
+    console.warn(`  ⚠️ ${label}: ${failed} file(s) skipped (not published until fixed in the CRM)`);
+    return failedPaths;
+  }
   if (failed) {
     throw new Error(`${failed} media file(s) failed to download`);
   }
@@ -359,25 +370,29 @@ async function syncDocuments() {
     return;
   }
 
+  const media = data.media
+    .map((m) => ({ path: safeMediaPath(m?.path), hash: m?.hash || null }))
+    .filter((m) => m.path);
+  const uniqueMedia = [...new Map(media.map((m) => [m.path, m])).values()];
+
+  const failed = new Set(
+    (await syncMedia(uniqueMedia, data.mediaBaseUrl, Boolean(file), DOCUMENTS_MEDIA_ROOT, "Documents", { skipFailed: true })) || [],
+  );
+
   const groups = [];
   for (const g of data.groups) {
     const documents = [];
     for (const d of g.documents || []) {
       const files = (d.files || [])
         .map((f) => ({ path: safeMediaPath(f?.path), name: String(f?.name || "") }))
-        .filter((f) => f.path && f.name)
+        .filter((f) => f.path && f.name && !failed.has(f.path))
         .map((f) => ({ url: DOCUMENTS_SITE_PREFIX + f.path, name: f.name }));
       if (files.length) documents.push({ id: String(d.id), title: docText(d.title), files });
     }
     if (documents.length) groups.push({ title: docText(g.title), documents });
   }
 
-  const media = data.media
-    .map((m) => ({ path: safeMediaPath(m?.path), hash: m?.hash || null }))
-    .filter((m) => m.path);
-  const uniqueMedia = [...new Map(media.map((m) => [m.path, m])).values()];
 
-  await syncMedia(uniqueMedia, data.mediaBaseUrl, Boolean(file), DOCUMENTS_MEDIA_ROOT, "Documents");
 
   await fs.writeFile(DOCUMENTS_FILE, JSON.stringify(groups, null, 2) + "\n");
   const count = groups.reduce((n, g) => n + g.documents.length, 0);
