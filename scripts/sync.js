@@ -8,6 +8,9 @@
  *   CRM  GET /api/v1/blog/export   (published blog articles and news)
  *     -> src/data/articles.json  (format: src/lib/articles.js)
  *     -> public/images/blog/<path>  (covers and images in the text, verified by SHA-256)
+ *   CRM  GET /api/v1/documents/export   (site documents: groups → documents → files)
+ *     -> src/data/documents.json  (format: src/pages/Documents.jsx)
+ *     -> public/files/documents/<path>  (verified by SHA-256)
  *   JPG/PNG are referenced as .webp: scripts/optimize-images.js makes the .webp and the
  *   build removes JPG/PNG originals from dist/images.
  *
@@ -20,6 +23,9 @@
  *   BLOG_API_URL         override the blog export URL
  *   BLOG_EXPORT_FILE     read the blog export from a local JSON file (offline testing);
  *                        with CATALOG_EXPORT_FILE but without this, articles are left as they are
+ *   DOCUMENTS_API_URL    override the documents export URL
+ *   DOCUMENTS_EXPORT_FILE  read the documents export from a local JSON file (offline testing);
+ *                        with CATALOG_EXPORT_FILE but without this, documents are left as they are
  */
 import fs from "fs/promises";
 import { createHash } from "crypto";
@@ -42,6 +48,11 @@ const MEDIA_ROOT = path.resolve("public/images/products");
 const BLOG_MEDIA_ROOT = path.resolve("public/images/blog");
 const BLOG_SITE_PREFIX = "/images/blog/";
 const ARTICLES_FILE = "src/data/articles.json";
+const DOCUMENTS_API_URL =
+  process.env.DOCUMENTS_API_URL || "https://crm.raznobyt.com/api/v1/documents/export";
+const DOCUMENTS_MEDIA_ROOT = path.resolve("public/files/documents");
+const DOCUMENTS_SITE_PREFIX = "/files/documents/";
+const DOCUMENTS_FILE = "src/data/documents.json";
 const DOWNLOAD_CONCURRENCY = 6;
 
 // Category order on the site (same as the former sheet order).
@@ -310,6 +321,57 @@ async function syncArticles() {
   console.log(`📝 Articles: blog ${count("blog")}, news ${count("news")} → ${ARTICLES_FILE}`);
 }
 
+/* -------------------------------------------------------------------------- */
+/* Site documents (/documents/)                                                */
+/* -------------------------------------------------------------------------- */
+
+const docText = (t) => ({ ua: String(t?.ua ?? ""), ru: String(t?.ru || t?.ua || "") });
+
+async function syncDocuments() {
+  const file = process.env.DOCUMENTS_EXPORT_FILE;
+
+  if (process.env.CATALOG_EXPORT_FILE && !file) {
+    console.log("📄 Offline mode without DOCUMENTS_EXPORT_FILE: documents left as they are");
+    return;
+  }
+
+  const data = await loadExport(DOCUMENTS_API_URL, file, "documents");
+
+  // A broken answer must fail the build, not publish the page without documents.
+  if (!data || !Array.isArray(data.groups) || !Array.isArray(data.media) || typeof data.mediaBaseUrl !== "string") {
+    throw new Error("Invalid documents export format");
+  }
+  // An empty list is almost certainly a CRM/database problem: keep the current page.
+  if (data.groups.length === 0 && process.env.ALLOW_EMPTY_DOCUMENTS !== "1") {
+    console.warn("  ⚠️ CRM returned no documents; src/data/documents.json left as it is");
+    return;
+  }
+
+  const groups = [];
+  for (const g of data.groups) {
+    const documents = [];
+    for (const d of g.documents || []) {
+      const files = (d.files || [])
+        .map((f) => ({ path: safeMediaPath(f?.path), name: String(f?.name || "") }))
+        .filter((f) => f.path && f.name)
+        .map((f) => ({ url: DOCUMENTS_SITE_PREFIX + f.path, name: f.name }));
+      if (files.length) documents.push({ id: String(d.id), title: docText(d.title), files });
+    }
+    if (documents.length) groups.push({ title: docText(g.title), documents });
+  }
+
+  const media = data.media
+    .map((m) => ({ path: safeMediaPath(m?.path), hash: m?.hash || null }))
+    .filter((m) => m.path);
+  const uniqueMedia = [...new Map(media.map((m) => [m.path, m])).values()];
+
+  await syncMedia(uniqueMedia, data.mediaBaseUrl, Boolean(file), DOCUMENTS_MEDIA_ROOT, "Documents");
+
+  await fs.writeFile(DOCUMENTS_FILE, JSON.stringify(groups, null, 2) + "\n");
+  const count = groups.reduce((n, g) => n + g.documents.length, 0);
+  console.log(`📄 Documents: ${groups.length} groups, ${count} documents → ${DOCUMENTS_FILE}`);
+}
+
 async function main() {
   const offline = Boolean(process.env.CATALOG_EXPORT_FILE);
   const data = await loadExport();
@@ -368,6 +430,7 @@ async function main() {
   console.log("✅ products.json and per-category files updated");
 
   await syncArticles();
+  await syncDocuments();
 }
 
 main().catch((err) => {

@@ -1,21 +1,20 @@
 import { useLang } from '../i18n/LangContext';
 import SEO from '../components/SEO';
+// Документи керуються з CRM (розділ «Документи»): scripts/sync.js пише src/data/documents.json
+// і завантажує файли в public/files/documents/. Формат: [{ title: {ua, ru}, documents: [{ id, title: {ua, ru}, files: [{ url, name }] }] }]
 import documentsData from '../data/documents.json';
 
-// Завантаження всіх документів з папки assets/docs для Vite
-const docModules = import.meta.glob('../assets/docs/**/*', { eager: true });
+// «Протокол 2026.pdf.p7s.p7s» → «.pdf.p7s.p7s»
+function fileLabel(name) {
+    const lower = String(name || '').toLowerCase();
+    const chain = lower.match(/((?:\.(?:pdf|docx?|xlsx?|xml))(?:\.p7s)*)$/);
+    if (chain) return chain[1];
+    const ext = lower.match(/\.[a-z0-9]+$/);
+    return ext ? ext[0] : 'Файл';
+}
 
 export default function Documents() {
     const { lang, t } = useLang();
-
-    // Отримання URL файлу (через Vite import.meta або як рядок)
-    const getFileUrl = (path) => {
-        if (!path) return '#';
-        if (docModules[path]) {
-            return docModules[path].default;
-        }
-        return path;
-    };
 
     // Отримання локалізованого тексту (переклад або просто рядок)
     const getText = (field) => {
@@ -59,34 +58,27 @@ export default function Documents() {
 
                 {documentsData.map((group, groupIndex) => (
                     <div key={groupIndex} style={{ marginBottom: 48 }}>
-                        {group.year && (
+                        {group.title && (
                             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 28, borderBottom: '2px solid var(--c-border)', paddingBottom: 12, marginBottom: 24, color: 'var(--c-text)' }}>
-                                {getText(group.year)}
+                                {getText(group.title)}
                             </h2>
                         )}
                         <div style={{ display: 'grid', gap: 12 }}>
-                            {group.items && group.items.map((doc, i) => (
-                                <div key={i} className="document-card">
+                            {group.documents && group.documents.map((doc) => (
+                                <div key={doc.id} className="document-card">
                                     <div className="document-card__title">
                                         {getText(doc.title)}
                                     </div>
                                     <div className='document-card__files'>
-                                        {[doc.url, doc.url2, doc.url3, doc.url4].filter(Boolean).map((u, idx) => {
-                                            let label = 'Файл';
-                                            if (u.includes('.doc.p7s.p7s')) label = '.doc.p7s.p7s';
-                                            else if (u.includes('.doc.p7s')) label = '.doc.p7s';
-                                            else if (u.includes('.docx.p7s.p7s')) label = '.docx.p7s.p7s';
-                                            else if (u.includes('.docx.p7s')) label = '.docx.p7s';
-                                            else if (u.includes('.pdf.p7s.p7s')) label = '.pdf.p7s.p7s';
-                                            else if (u.includes('.pdf.p7s')) label = '.pdf.p7s';
-                                            else if (u.includes('.doc')) label = '.doc';
-                                            else if (u.includes('.docx')) label = '.docx';
-                                            else if (u.includes('.pdf')) label = '.pdf';
+                                        {(doc.files || []).map((file, idx) => {
+                                            const label = fileLabel(file.name);
 
                                             return (
                                                 <a
                                                     key={idx}
-                                                    href={getFileUrl(u)}
+                                                    href={file.url}
+                                                    download={/\.pdf$/i.test(file.name) ? undefined : file.name}
+                                                    title={file.name}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
                                                     style={{

@@ -1,313 +1,909 @@
 [
   {
-    "year": "2026",
-    "items": [
+    "title": {
+      "ua": "2026",
+      "ru": "2026"
+    },
+    "documents": [
       {
-        "title": "Протокол позачергових ЗЗА 20.02.2026",
-        "url": "../assets/docs/2026/протокол 20.02.2026.pdf",
-        "url2": "../assets/docs/2026/протокол 20.02.2026.pdf.p7s.p7s"
+        "id": "SD_84b53ce4f4d22343ab9f8368e102acf4",
+        "title": {
+          "ua": "Протокол позачергових ЗЗА 20.02.2026",
+          "ru": "Протокол позачергових ЗЗА 20.02.2026"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_84b53ce4f4d22343ab9f8368e102acf4/22b9397d9584c604.pdf",
+            "name": "протокол 20.02.2026.pdf"
+          },
+          {
+            "url": "/files/documents/SD_84b53ce4f4d22343ab9f8368e102acf4/ff8f593b3738015c.p7s",
+            "name": "протокол 20.02.2026.pdf.p7s.p7s"
+          }
+        ]
       },
       {
-        "title": "Повідомлення несвоєч.pdf ",
-        "url": "../assets/docs/2026/23494973_report повідомлення.pdf",
-        "url2": "../assets/docs/2026/23494973_report повідомлення.pdf.p7s.p7s"
+        "id": "SD_c3d75f5f691cbeebe0b9c729f595fe7e",
+        "title": {
+          "ua": "Повідомлення несвоєч.pdf",
+          "ru": "Повідомлення несвоєч.pdf"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_c3d75f5f691cbeebe0b9c729f595fe7e/5eadade509b549bd.pdf",
+            "name": "23494973_report повідомлення.pdf"
+          },
+          {
+            "url": "/files/documents/SD_c3d75f5f691cbeebe0b9c729f595fe7e/c76ea3f65c5fe490.p7s",
+            "name": "23494973_report повідомлення.pdf.p7s.p7s"
+          }
+        ]
       },
       {
-        "title": "Повідомлення несвоєч.XML",
-        "url": "",
-        "url2": "../assets/docs/2026/report (повідомлення).xml.p7s.p7s"
+        "id": "SD_158ae9bb35fb2e6ea71a3c288dc37dea",
+        "title": {
+          "ua": "Повідомлення несвоєч.XML",
+          "ru": "Повідомлення несвоєч.XML"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_158ae9bb35fb2e6ea71a3c288dc37dea/4fde7cf2247c4ad8.p7s",
+            "name": "report (повідомлення).xml.p7s.p7s"
+          }
+        ]
       },
       {
-        "title": "Особлива.pdf",
-        "url": "",
-        "url2": "../assets/docs/2026/23494973_report особлива.pdf.p7s.p7s"
+        "id": "SD_b83c0364aea19c55b655c09cecc3fab1",
+        "title": {
+          "ua": "Особлива.pdf",
+          "ru": "Особлива.pdf"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_b83c0364aea19c55b655c09cecc3fab1/636511bfa2037e60.p7s",
+            "name": "23494973_report особлива.pdf.p7s.p7s"
+          }
+        ]
       },
       {
-        "title": "Особлива.XML",
-        "url": "",
-        "url2": "../assets/docs/2026/report(особлива).xml.p7s.p7s"
+        "id": "SD_a2858e48db16722bf75251c3c2632254",
+        "title": {
+          "ua": "Особлива.XML",
+          "ru": "Особлива.XML"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_a2858e48db16722bf75251c3c2632254/e0477d40f7b1703b.p7s",
+            "name": "report(особлива).xml.p7s.p7s"
+          }
+        ]
       },
       {
-        "title": "Особлива (дивіденди) 02.11.2026.pdf.p7s.p7s",
-        "url": "",
-        "url2": "../assets/docs/2026/Особлива (дивіденди) 02.11.2026.pdf.p7s.p7s"
+        "id": "SD_95ec63b8d368f74b660761fb91b3708a",
+        "title": {
+          "ua": "Особлива (дивіденди) 02.11.2026.pdf.p7s.p7s",
+          "ru": "Особлива (дивіденди) 02.11.2026.pdf.p7s.p7s"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_95ec63b8d368f74b660761fb91b3708a/37d91c0f53aeaa17.p7s",
+            "name": "Особлива (дивіденди) 02.11.2026.pdf.p7s.p7s"
+          }
+        ]
       },
       {
-        "title": "Особлива (дивіденди) 02.11.2026.pdf",
-        "url": "",
-        "url2": "../assets/docs/2026/Особлива (дивіденди) 02.11.2026.pdf"
+        "id": "SD_18937ef0676b61de6e1904cc1c4292b1",
+        "title": {
+          "ua": "Особлива (дивіденди) 02.11.2026.pdf",
+          "ru": "Особлива (дивіденди) 02.11.2026.pdf"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_18937ef0676b61de6e1904cc1c4292b1/076c2d0734e66080.pdf",
+            "name": "Особлива (дивіденди) 02.11.2026.pdf"
+          }
+        ]
       },
       {
-        "title": "Особлива (дивіденди) 02.11.2026.xml.p7s.p7s",
-        "url": "",
-        "url2": "../assets/docs/2026/Особлива (дивіденди) 02.11.2026.xml.p7s.p7s"
+        "id": "SD_190f87c41bff9f53bd0dec961d751d10",
+        "title": {
+          "ua": "Особлива (дивіденди) 02.11.2026.xml.p7s.p7s",
+          "ru": "Особлива (дивіденди) 02.11.2026.xml.p7s.p7s"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_190f87c41bff9f53bd0dec961d751d10/57cd5c7a949a18cb.p7s",
+            "name": "Особлива (дивіденди) 02.11.2026.xml.p7s.p7s"
+          }
+        ]
       },
       {
-        "title": "Особлива (дивіденди) 02.11.2026.xml",
-        "url": "",
-        "url2": "../assets/docs/2026/Особлива (дивіденди) 02.11.2026.xml"
+        "id": "SD_4b55623546af9f74150aab6339b03090",
+        "title": {
+          "ua": "Особлива (дивіденди) 02.11.2026.xml",
+          "ru": "Особлива (дивіденди) 02.11.2026.xml"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_4b55623546af9f74150aab6339b03090/7f976181fc8add36.xml",
+            "name": "Особлива (дивіденди) 02.11.2026.xml"
+          }
+        ]
       },
       {
-        "title": "Протокол позачергових ЗЗА 02.11.2026.pdf.p7s.p7s",
-        "url": "",
-        "url2": "../assets/docs/2026/Протокол позачергових ЗЗА 02.11.2026.pdf.p7s.p7s"
+        "id": "SD_c340079c7b986cc6f7fa8cdf886678a2",
+        "title": {
+          "ua": "Протокол позачергових ЗЗА 02.11.2026.pdf.p7s.p7s",
+          "ru": "Протокол позачергових ЗЗА 02.11.2026.pdf.p7s.p7s"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_c340079c7b986cc6f7fa8cdf886678a2/9e65673edf84933f.p7s",
+            "name": "Протокол позачергових ЗЗА 02.11.2026.pdf.p7s.p7s"
+          }
+        ]
       },
       {
-        "title": "Протокол позачергових ЗЗА 02.11.2026.pdf",
-        "url": "",
-        "url2": "../assets/docs/2026/Протокол позачергових ЗЗА 02.11.2026.pdf"
+        "id": "SD_d1a207c9b3566b83d84b2e389e3974d0",
+        "title": {
+          "ua": "Протокол позачергових ЗЗА 02.11.2026.pdf",
+          "ru": "Протокол позачергових ЗЗА 02.11.2026.pdf"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_d1a207c9b3566b83d84b2e389e3974d0/e10140d78dbbaecb.pdf",
+            "name": "Протокол позачергових ЗЗА 02.11.2026.pdf"
+          }
+        ]
       }
     ]
   },
   {
-    "year": "2025",
-    "items": [
+    "title": {
+      "ua": "2025",
+      "ru": "2025"
+    },
+    "documents": [
       {
-        "title": "Протокол ЗЗА 01.12.2025.pdf",
-        "url": "../assets/docs/2025/Протокол ЗЗА 01.12.2025.pdf",
-        "url2": "../assets/docs/2025/Протокол ЗЗА 01.12.2025.pdf.p7s"
+        "id": "SD_b602c7e1b276aa263c851b6520c84fbe",
+        "title": {
+          "ua": "Протокол ЗЗА 01.12.2025.pdf",
+          "ru": "Протокол ЗЗА 01.12.2025.pdf"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_b602c7e1b276aa263c851b6520c84fbe/8b0cda2e78fd7dae.pdf",
+            "name": "Протокол ЗЗА 01.12.2025.pdf"
+          },
+          {
+            "url": "/files/documents/SD_b602c7e1b276aa263c851b6520c84fbe/c75e0dc3a11228eb.p7s",
+            "name": "Протокол ЗЗА 01.12.2025.pdf.p7s"
+          }
+        ]
       },
       {
-        "title": "Річний звіт 2025.pdf",
-        "url": "../assets/docs/2025/Річний звіт 2025.pdf",
-        "url2": "../assets/docs/2025/Річний звіт 2025.pdf.p7s"
+        "id": "SD_65b03d54ecd9b166679397ccb476cb65",
+        "title": {
+          "ua": "Річний звіт 2025.pdf",
+          "ru": "Річний звіт 2025.pdf"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_65b03d54ecd9b166679397ccb476cb65/a7aa6773f6cffe46.pdf",
+            "name": "Річний звіт 2025.pdf"
+          },
+          {
+            "url": "/files/documents/SD_65b03d54ecd9b166679397ccb476cb65/2985b420e4069b52.p7s",
+            "name": "Річний звіт 2025.pdf.p7s"
+          }
+        ]
       },
       {
-        "title": "Річний звіт 2025 xml",
-        "url": "../assets/docs/2025/Річний звіт 2025.xml",
-        "url2": "../assets/docs/2025/Річний звіт 2025.xml.p7s"
+        "id": "SD_7fa429749890988cf6d68c85319e1b97",
+        "title": {
+          "ua": "Річний звіт 2025 xml",
+          "ru": "Річний звіт 2025 xml"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_7fa429749890988cf6d68c85319e1b97/aa6cfe838d0e6907.xml",
+            "name": "Річний звіт 2025.xml"
+          },
+          {
+            "url": "/files/documents/SD_7fa429749890988cf6d68c85319e1b97/6e3b2624d8754985.p7s",
+            "name": "Річний звіт 2025.xml.p7s"
+          }
+        ]
       },
       {
-        "title": "Особл дивіденди 23494973 01.12.25",
-        "url": "../assets/docs/2025/23494973_01.12.25.doc",
-        "url2": "../assets/docs/2025/23494973_01.12.25.doc.p7s",
-        "url3": "../assets/docs/2025/223494973_01.12.25.doc.p7s.p7s"
+        "id": "SD_bd592a064327c60fb702b16360a5c9eb",
+        "title": {
+          "ua": "Особл дивіденди 23494973 01.12.25",
+          "ru": "Особл дивіденди 23494973 01.12.25"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_bd592a064327c60fb702b16360a5c9eb/b7d68d1d20350e7d.doc",
+            "name": "23494973_01.12.25.doc"
+          },
+          {
+            "url": "/files/documents/SD_bd592a064327c60fb702b16360a5c9eb/e4a94ce2df74dee5.p7s",
+            "name": "23494973_01.12.25.doc.p7s"
+          },
+          {
+            "url": "/files/documents/SD_bd592a064327c60fb702b16360a5c9eb/9817b5f67a9a22c6.p7s",
+            "name": "23494973_01.12.25.doc.p7s.p7s"
+          }
+        ]
       },
       {
-        "title": "Особл дивіденди 23494973 01.12.25",
-        "url": "../assets/docs/2025/report_01.12.25.xml",
-        "url2": "../assets/docs/2025/report_01.12.25.xml.p7s",
-        "url3": "../assets/docs/2025/report_01.12.25.xml.p7s.p7s"
+        "id": "SD_73a43bc6fba3e26d68f3d89f50fd0347",
+        "title": {
+          "ua": "Особл дивіденди 23494973 01.12.25",
+          "ru": "Особл дивіденди 23494973 01.12.25"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_73a43bc6fba3e26d68f3d89f50fd0347/4fc72e6d0510720c.p7s",
+            "name": "report_01.12.25.xml.p7s"
+          },
+          {
+            "url": "/files/documents/SD_73a43bc6fba3e26d68f3d89f50fd0347/9f97f6e5be6dee85.p7s",
+            "name": "report_01.12.25.xml.p7s.p7s"
+          }
+        ]
       },
       {
-        "title": "Лист на виконання розпорядження",
-        "url": "../assets/docs/2025/Лист на виконання розпорядження.pdf",
-        "url2": "../assets/docs/2025/23494973_18.06.25.doc.p7s"
+        "id": "SD_934e7a4da713e7d56c0ec85800a69546",
+        "title": {
+          "ua": "Лист на виконання розпорядження",
+          "ru": "Лист на виконання розпорядження"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_934e7a4da713e7d56c0ec85800a69546/1ef38b9da2635083.pdf",
+            "name": "Лист на виконання розпорядження.pdf"
+          },
+          {
+            "url": "/files/documents/SD_934e7a4da713e7d56c0ec85800a69546/f6bba37581fb02fa.p7s",
+            "name": "23494973_18.06.25.doc.p7s"
+          }
+        ]
       },
       {
-        "title": "Особл дивіденди 23494973 18.06.25",
-        "url": "../assets/docs/2025/23494973_18.06.25.doc",
-        "url2": "../assets/docs/2025/divid23494973_18.06.25.doc.p7s"
+        "id": "SD_70223fb8fdd950cc46ab1e482757e529",
+        "title": {
+          "ua": "Особл дивіденди 23494973 18.06.25",
+          "ru": "Особл дивіденди 23494973 18.06.25"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_70223fb8fdd950cc46ab1e482757e529/3e5214ae6452697d.doc",
+            "name": "23494973_18.06.25.doc"
+          },
+          {
+            "url": "/files/documents/SD_70223fb8fdd950cc46ab1e482757e529/f6bba37581fb02fa.p7s",
+            "name": "divid23494973_18.06.25.doc.p7s"
+          }
+        ]
       },
       {
-        "title": "Особл дивіденди",
-        "url": "../assets/docs/2025/report.xml",
-        "url2": "../assets/docs/2025/report.xml.p7s"
+        "id": "SD_7997c05de7d80bb6388b0cb9cdfc62fe",
+        "title": {
+          "ua": "Особл дивіденди",
+          "ru": "Особл дивіденди"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_7997c05de7d80bb6388b0cb9cdfc62fe/a93a4be6f9066742.p7s",
+            "name": "report.xml.p7s"
+          }
+        ]
       },
       {
-        "title": "Протокол ЗЗА 06.2025",
-        "url": "../assets/docs/2025/Протокол ЗЗА_06.2025.pdf",
-        "url2": "../assets/docs/2025/Протокол ЗЗА_06.2025.pdf.p7s",
-        "url3": "../assets/docs/2025/Протокол ЗЗА_06.2025_Validation_Report.pdf"
+        "id": "SD_e81878875cff4399713c4dd2fdfeb6e3",
+        "title": {
+          "ua": "Протокол ЗЗА 06.2025",
+          "ru": "Протокол ЗЗА 06.2025"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_e81878875cff4399713c4dd2fdfeb6e3/938711702bcc834e.pdf",
+            "name": "Протокол ЗЗА_06.2025.pdf"
+          },
+          {
+            "url": "/files/documents/SD_e81878875cff4399713c4dd2fdfeb6e3/8e499bdeb72e53ac.p7s",
+            "name": "Протокол ЗЗА_06.2025.pdf.p7s"
+          },
+          {
+            "url": "/files/documents/SD_e81878875cff4399713c4dd2fdfeb6e3/707b71f5525ea3f1.pdf",
+            "name": "Протокол ЗЗА_06.2025_Validation_Report.pdf"
+          }
+        ]
       },
       {
-        "title": "Протокол 11.08.2025",
-        "url": "../assets/docs/2025/протокол 11.08.2025.pdf",
-        "url2": "../assets/docs/2025/протокол 11.08.2025.pdf.p7s",
-        "url3": "../assets/docs/2025/протокол 11.08.2025_Validation_Report.pdf"
+        "id": "SD_4a2f710564f20e6293c6d09e18ade853",
+        "title": {
+          "ua": "Протокол 11.08.2025",
+          "ru": "Протокол 11.08.2025"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_4a2f710564f20e6293c6d09e18ade853/4e4b23fcfa05b740.pdf",
+            "name": "протокол 11.08.2025.pdf"
+          },
+          {
+            "url": "/files/documents/SD_4a2f710564f20e6293c6d09e18ade853/565461ff4d7cbc6c.p7s",
+            "name": "протокол 11.08.2025.pdf.p7s"
+          },
+          {
+            "url": "/files/documents/SD_4a2f710564f20e6293c6d09e18ade853/8fe028b4e0184887.pdf",
+            "name": "протокол 11.08.2025_Validation_Report.pdf"
+          }
+        ]
       }
     ]
   },
   {
-    "year": "2024",
-    "items": [
+    "title": {
+      "ua": "2024",
+      "ru": "2024"
+    },
+    "documents": [
       {
-        "title": "Протокол річних ЗЗА 10.05.2024",
-        "url": "../assets/docs/2024/Протокол_ЗЗА_07.05.2024.pdf",
-        "url2": "../assets/docs/2024/Протокол_ЗЗА_07.05.2024.pdf.p7s.p7s",
-        "url3": "../assets/docs/2024/223494973_01.12.25.doc.p7s.p7s"
+        "id": "SD_091f11d0b929b222be2fff9ce0248039",
+        "title": {
+          "ua": "Протокол річних ЗЗА 10.05.2024",
+          "ru": "Протокол річних ЗЗА 10.05.2024"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_091f11d0b929b222be2fff9ce0248039/c0a9dfd26533efe0.pdf",
+            "name": "Протокол_ЗЗА_07.05.2024.pdf"
+          },
+          {
+            "url": "/files/documents/SD_091f11d0b929b222be2fff9ce0248039/aef91eb392471662.p7s",
+            "name": "Протокол_ЗЗА_07.05.2024.pdf.p7s.p7s"
+          }
+        ]
       },
       {
-        "title": "Особлива 10.05.2024",
-        "url": "../assets/docs/2025/Особлива про виплату дивідендів 10.05.24.pdf",
-        "url2": "../assets/docs/2025/Особлива про виплату дивідендів 10.05.24.pdf.p7s.p7s"
+        "id": "SD_9b6f9956bc173fd16889cb89ce1e96d3",
+        "title": {
+          "ua": "Особлива 10.05.2024",
+          "ru": "Особлива 10.05.2024"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_9b6f9956bc173fd16889cb89ce1e96d3/325ee6073960d552.pdf",
+            "name": "Особлива про виплату дивідендів 10.05.24.pdf"
+          },
+          {
+            "url": "/files/documents/SD_9b6f9956bc173fd16889cb89ce1e96d3/ca27bf7b65bf234c.p7s",
+            "name": "Особлива про виплату дивідендів 10.05.24.pdf.p7s.p7s"
+          }
+        ]
       },
       {
-        "title": "Особлива 10.05.2024 XML",
-        "url": "../assets/docs/2024/Особлива про виплату дивідендів 10.05.24.xml",
-        "url2": "../assets/docs/2024/Особлива про виплату дивідендів 10.05.24.xml.p7s.p7s"
+        "id": "SD_6ca8285e68d97cf66ed9ba27c5b6bdfe",
+        "title": {
+          "ua": "Особлива 10.05.2024 XML",
+          "ru": "Особлива 10.05.2024 XML"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_6ca8285e68d97cf66ed9ba27c5b6bdfe/4b0acfeb98902ead.xml",
+            "name": "Особлива про виплату дивідендів 10.05.24.xml"
+          },
+          {
+            "url": "/files/documents/SD_6ca8285e68d97cf66ed9ba27c5b6bdfe/2c295d702e2de247.p7s",
+            "name": "Особлива про виплату дивідендів 10.05.24.xml.p7s.p7s"
+          }
+        ]
       },
       {
-        "title": "Протокол ЗЗА 12.09.2024",
-        "url": "../assets/docs/2024/Протокол_ЗЗА_дивіденди_12.09.2024.pdf",
-        "url2": "../assets/docs/2024/Протокол_ЗЗА_дивіденди_12.09.2024.pdf.p7s.p7s"
+        "id": "SD_4894e1783631eecc3f109ff635525410",
+        "title": {
+          "ua": "Протокол ЗЗА 12.09.2024",
+          "ru": "Протокол ЗЗА 12.09.2024"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_4894e1783631eecc3f109ff635525410/d5629f3bea2ab0ca.pdf",
+            "name": "Протокол_ЗЗА_дивіденди_12.09.2024.pdf"
+          },
+          {
+            "url": "/files/documents/SD_4894e1783631eecc3f109ff635525410/a23723718f39b433.p7s",
+            "name": "Протокол_ЗЗА_дивіденди_12.09.2024.pdf.p7s.p7s"
+          }
+        ]
       },
       {
-        "title": "Особлива 12.09.2024 pdf",
-        "url": "../assets/docs/2024/Особлива_інфо_12_09_24.pdf",
-        "url2": "../assets/docs/2024/Особлива_інфо_12_09_24.pdf.p7s.p7s"
+        "id": "SD_64d552059e98d8419910f871151fd153",
+        "title": {
+          "ua": "Особлива 12.09.2024 pdf",
+          "ru": "Особлива 12.09.2024 pdf"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_64d552059e98d8419910f871151fd153/fda51d00da845962.pdf",
+            "name": "Особлива_інфо_12_09_24.pdf"
+          },
+          {
+            "url": "/files/documents/SD_64d552059e98d8419910f871151fd153/c01831a78831cb0d.p7s",
+            "name": "Особлива_інфо_12_09_24.pdf.p7s.p7s"
+          }
+        ]
       },
       {
-        "title": "Особлива 12.09.2024 XML",
-        "url": "../assets/docs/2024/Особлива_інфо_12_09_24.xml",
-        "url2": "../assets/docs/2024/Особлива_інфо_12_09_24.xml.p7s.p7s"
+        "id": "SD_8622a96a5bc1054fec64adcb3cc6b2ea",
+        "title": {
+          "ua": "Особлива 12.09.2024 XML",
+          "ru": "Особлива 12.09.2024 XML"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_8622a96a5bc1054fec64adcb3cc6b2ea/7fbf1f80d22f7d9f.xml",
+            "name": "Особлива_інфо_12_09_24.xml"
+          },
+          {
+            "url": "/files/documents/SD_8622a96a5bc1054fec64adcb3cc6b2ea/69afd4d0c01dc166.p7s",
+            "name": "Особлива_інфо_12_09_24.xml.p7s.p7s"
+          }
+        ]
       },
       {
-        "title": "Річний звіт 2024",
-        "url": "../assets/docs/2024/Річний_звіт_2024.pdf",
-        "url2": "../assets/docs/2025/Річний_звіт_2024.pdf.p7s.p7s"
+        "id": "SD_bbc558f41b72805c3a2607474aa1402e",
+        "title": {
+          "ua": "Річний звіт 2024",
+          "ru": "Річний звіт 2024"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_bbc558f41b72805c3a2607474aa1402e/5a21a1a436d1d54b.pdf",
+            "name": "Річний_звіт_2024.pdf"
+          },
+          {
+            "url": "/files/documents/SD_bbc558f41b72805c3a2607474aa1402e/68e61c23d970d840.p7s",
+            "name": "Річний_звіт_2024.pdf.p7s.p7s"
+          }
+        ]
       },
       {
-        "title": "Річний звіт 2024 XML",
-        "url": "../assets/docs/2024/Річний_звіт_2024.xml",
-        "url2": "../assets/docs/2024/Річний_звіт_2024.xml.p7s.p7s"
+        "id": "SD_e76bcfa1bf317bf1b76e6ae3298a9ceb",
+        "title": {
+          "ua": "Річний звіт 2024 XML",
+          "ru": "Річний звіт 2024 XML"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_e76bcfa1bf317bf1b76e6ae3298a9ceb/10eec715b07f8854.xml",
+            "name": "Річний_звіт_2024.xml"
+          },
+          {
+            "url": "/files/documents/SD_e76bcfa1bf317bf1b76e6ae3298a9ceb/d9ea27bb97b535d9.p7s",
+            "name": "Річний_звіт_2024.xml.p7s.p7s"
+          }
+        ]
       }
     ]
   },
   {
-    "year": "2023",
-    "items": [
+    "title": {
+      "ua": "2023",
+      "ru": "2023"
+    },
+    "documents": [
       {
-        "title": "Протокол річних ЗЗА 13.02.2023",
-        "url": "../assets/docs/2023/Протокол річних ЗЗА_13.02.2023.pdf",
-        "url2": "../assets/docs/2023/Протокол річних ЗЗА_13.02.2023.pdf.p7s.p7s"
+        "id": "SD_63585dc6bce57ce0e94a64f676106fcd",
+        "title": {
+          "ua": "Протокол річних ЗЗА 13.02.2023",
+          "ru": "Протокол річних ЗЗА 13.02.2023"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_63585dc6bce57ce0e94a64f676106fcd/74d03621416af2fb.pdf",
+            "name": "Протокол річних ЗЗА_13.02.2023.pdf"
+          },
+          {
+            "url": "/files/documents/SD_63585dc6bce57ce0e94a64f676106fcd/02b3c7eea88b9c8c.p7s",
+            "name": "Протокол річних ЗЗА_13.02.2023.pdf.p7s.p7s"
+          }
+        ]
       },
       {
-        "title": "Протокол ЗЗА 28.12.2023",
-        "url": "../assets/docs/2023/Протокол ЗЗА_28.12.2023.pdf",
-        "url2": "../assets/docs/2023/Протокол ЗЗА_28.12.2023.pdf.p7s.p7s"
+        "id": "SD_5166be3aff7932e84bd68a581ddd691c",
+        "title": {
+          "ua": "Протокол ЗЗА 28.12.2023",
+          "ru": "Протокол ЗЗА 28.12.2023"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_5166be3aff7932e84bd68a581ddd691c/5bb926eb314ba5ef.pdf",
+            "name": "Протокол ЗЗА_28.12.2023.pdf"
+          },
+          {
+            "url": "/files/documents/SD_5166be3aff7932e84bd68a581ddd691c/dc2cb5db37dbf8b2.p7s",
+            "name": "Протокол ЗЗА_28.12.2023.pdf.p7s.p7s"
+          }
+        ]
       },
       {
-        "title": "Статут (нова редакція)",
-        "url": "../assets/docs/2023/Статут(нова редакція).pdf",
-        "url2": "../assets/docs/2023/Статут(нова редакція).pdf.p7s.p7s"
+        "id": "SD_9a8dd3c95e942e86ccb0c8263ca65ece",
+        "title": {
+          "ua": "Статут (нова редакція)",
+          "ru": "Статут (нова редакція)"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_9a8dd3c95e942e86ccb0c8263ca65ece/80bdd6ac777ba6df.pdf",
+            "name": "Статут(нова редакція).pdf"
+          },
+          {
+            "url": "/files/documents/SD_9a8dd3c95e942e86ccb0c8263ca65ece/c3db1641aa17adea.p7s",
+            "name": "Статут(нова редакція).pdf.p7s.p7s"
+          }
+        ]
       },
       {
-        "title": "Річний звіт 2023",
-        "url": "../assets/docs/2023/Річний звіт 2023.pdf",
-        "url2": "../assets/docs/2023/Річний звіт 2023.pdf.p7s.p7s"
+        "id": "SD_57d35abd55fb91f0674f58e6d46e6628",
+        "title": {
+          "ua": "Річний звіт 2023",
+          "ru": "Річний звіт 2023"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_57d35abd55fb91f0674f58e6d46e6628/edc2923cef8ecb3e.pdf",
+            "name": "Річний звіт 2023.pdf"
+          },
+          {
+            "url": "/files/documents/SD_57d35abd55fb91f0674f58e6d46e6628/2a9e9fab65177acc.p7s",
+            "name": "Річний звіт 2023.pdf.p7s.p7s"
+          }
+        ]
       },
       {
-        "title": "Річний звіт 2023 XML",
-        "url": "../assets/docs/2023/Річний звіт 2023.xml",
-        "url2": "../assets/docs/2023/Річний звіт 2023.xml.p7s.p7s"
+        "id": "SD_522655cd24385af7cbaa2b6ee3f186e1",
+        "title": {
+          "ua": "Річний звіт 2023 XML",
+          "ru": "Річний звіт 2023 XML"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_522655cd24385af7cbaa2b6ee3f186e1/3721f42f2c62b9cb.xml",
+            "name": "Річний звіт 2023.xml"
+          },
+          {
+            "url": "/files/documents/SD_522655cd24385af7cbaa2b6ee3f186e1/6b4688844c9109a1.p7s",
+            "name": "Річний звіт 2023.xml.p7s.p7s"
+          }
+        ]
       },
       {
-        "title": "Протокол річних загальних зборів 2023р",
-        "url": "../assets/docs/2023/Протокол річн загал зборів 2023.pdf"
+        "id": "SD_863d4fe23680bae4095595fad3faa045",
+        "title": {
+          "ua": "Протокол річних загальних зборів 2023р",
+          "ru": "Протокол річних загальних зборів 2023р"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_863d4fe23680bae4095595fad3faa045/6aae2f5b3a262b29.pdf",
+            "name": "Протокол річн загал зборів 2023.pdf"
+          }
+        ]
       }
     ]
   },
   {
-    "year": "2022",
-    "items": [
+    "title": {
+      "ua": "2022",
+      "ru": "2022"
+    },
+    "documents": [
       {
-        "title": "Протокол ЗЗА 2022",
-        "url": "../assets/docs/2022/Протокол ЗЗА 2022.pdf",
-        "url2": "../assets/docs/2022/Протокол ЗЗА 2022.pdf.p7s.p7s"
+        "id": "SD_0c16d2c5bf76a67a8ea4d117d7fc192a",
+        "title": {
+          "ua": "Протокол ЗЗА 2022",
+          "ru": "Протокол ЗЗА 2022"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_0c16d2c5bf76a67a8ea4d117d7fc192a/af51c459d062b239.pdf",
+            "name": "Протокол ЗЗА 2022.pdf"
+          },
+          {
+            "url": "/files/documents/SD_0c16d2c5bf76a67a8ea4d117d7fc192a/b867b052b93baa55.p7s",
+            "name": "Протокол ЗЗА 2022.pdf.p7s.p7s"
+          }
+        ]
       },
       {
-        "title": "Річний звіт 2022",
-        "url": "../assets/docs/2022/Річний звіт 2022.pdf",
-        "url2": "../assets/docs/2022/Річний звіт 2022.pdf.p7s.p7s"
+        "id": "SD_21bd880080026c54366d13115ffac7f9",
+        "title": {
+          "ua": "Річний звіт 2022",
+          "ru": "Річний звіт 2022"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_21bd880080026c54366d13115ffac7f9/b623fe6552835aee.pdf",
+            "name": "Річний звіт 2022.pdf"
+          },
+          {
+            "url": "/files/documents/SD_21bd880080026c54366d13115ffac7f9/22556b85992e33fb.p7s",
+            "name": "Річний звіт 2022.pdf.p7s.p7s"
+          }
+        ]
       },
       {
-        "title": "Річний звіт 2022 XML",
-        "url": "../assets/docs/2022/Річний звіт 2022.xml",
-        "url2": "../assets/docs/2022/Річний звіт 2022.xml.p7s.p7s"
+        "id": "SD_a1e8fefb80f8fec4b76036fc9776a2f4",
+        "title": {
+          "ua": "Річний звіт 2022 XML",
+          "ru": "Річний звіт 2022 XML"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_a1e8fefb80f8fec4b76036fc9776a2f4/e6bbd29cf8dd5de8.xml",
+            "name": "Річний звіт 2022.xml"
+          },
+          {
+            "url": "/files/documents/SD_a1e8fefb80f8fec4b76036fc9776a2f4/839db2bcd3c2eaa8.p7s",
+            "name": "Річний звіт 2022.xml.p7s.p7s"
+          }
+        ]
       }
     ]
   },
   {
-    "year": "2021",
-    "items": [
+    "title": {
+      "ua": "2021",
+      "ru": "2021"
+    },
+    "documents": [
       {
-        "title": "Протокол 2021",
-        "url": "../assets/docs/2021/Протокол 2021.pdf",
-        "url2": "../assets/docs/2021/протокол 2021.pdf.p7s.p7s"
+        "id": "SD_43aa304134540098be59eccc9bbd9b0b",
+        "title": {
+          "ua": "Протокол 2021",
+          "ru": "Протокол 2021"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_43aa304134540098be59eccc9bbd9b0b/98e08511f6e3f37f.pdf",
+            "name": "Протокол 2021.pdf"
+          },
+          {
+            "url": "/files/documents/SD_43aa304134540098be59eccc9bbd9b0b/4023bbdabaf41f78.p7s",
+            "name": "протокол 2021.pdf.p7s.p7s"
+          }
+        ]
       },
       {
-        "title": "Річний звіт 2021",
-        "url": "../assets/docs/2021/Річний_звіт_2021.pdf",
-        "url2": "../assets/docs/2021/Річний_звіт_2021.pdf.p7s.p7s",
-        "url3": "../assets/docs/2021/Річний_звіт_2021.xml",
-        "url4": "../assets/docs/2021/Річний_звіт_2021.xml.p7s.p7s"
+        "id": "SD_202545e7a61e32663f301a736e5556bb",
+        "title": {
+          "ua": "Річний звіт 2021",
+          "ru": "Річний звіт 2021"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_202545e7a61e32663f301a736e5556bb/ab0b2631a2d7c4fe.pdf",
+            "name": "Річний_звіт_2021.pdf"
+          },
+          {
+            "url": "/files/documents/SD_202545e7a61e32663f301a736e5556bb/a6d559d776c4e916.p7s",
+            "name": "Річний_звіт_2021.pdf.p7s.p7s"
+          },
+          {
+            "url": "/files/documents/SD_202545e7a61e32663f301a736e5556bb/19d16bcd4ea13b09.xml",
+            "name": "Річний_звіт_2021.xml"
+          },
+          {
+            "url": "/files/documents/SD_202545e7a61e32663f301a736e5556bb/4de39c52ad7356d3.p7s",
+            "name": "Річний_звіт_2021.xml.p7s.p7s"
+          }
+        ]
       }
     ]
   },
   {
-    "year": "2017",
-    "items": [
+    "title": {
+      "ua": "2017",
+      "ru": "2017"
+    },
+    "documents": [
       {
-        "title": "Річна інформація емітента цінних паперів за 2017 рік",
-        "url": "../assets/docs/2017/для размещения на сайте компании.htm_.pdf"
+        "id": "SD_c012aa704a8e509c9d77dc6de8f78a3f",
+        "title": {
+          "ua": "Річна інформація емітента цінних паперів за 2017 рік",
+          "ru": "Річна інформація емітента цінних паперів за 2017 рік"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_c012aa704a8e509c9d77dc6de8f78a3f/de822632d06c760c.pdf",
+            "name": "для размещения на сайте компании.htm_.pdf"
+          }
+        ]
       }
     ]
   },
   {
-    "year": "2016",
-    "items": [
+    "title": {
+      "ua": "2016",
+      "ru": "2016"
+    },
+    "documents": [
       {
-        "title": "Річний Звіт за 2016 рік",
-        "url": "../assets/docs/2016/Звіт 2016.doc",
-        "url2": "../assets/docs/2012/Статут2012.pdf.p7s.p7s"
+        "id": "SD_1e096d75e0fe5e307f664d79079b00dd",
+        "title": {
+          "ua": "Річний Звіт за 2016 рік",
+          "ru": "Річний Звіт за 2016 рік"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_1e096d75e0fe5e307f664d79079b00dd/3ba48bf2586a33e4.doc",
+            "name": "Звіт 2016.doc"
+          },
+          {
+            "url": "/files/documents/SD_1e096d75e0fe5e307f664d79079b00dd/056957e03b8ec930.p7s",
+            "name": "Статут2012.pdf.p7s.p7s"
+          }
+        ]
       }
     ]
   },
   {
-    "year": "2012",
-    "items": [
+    "title": {
+      "ua": "2012",
+      "ru": "2012"
+    },
+    "documents": [
       {
-        "title": "Статут 2012",
-        "url": "../assets/docs/2012/Статут2012.pdf",
-        "url2": "../assets/docs/2012/Статут2012.pdf.p7s.p7s"
+        "id": "SD_ad828d339a9ed0d1eccdb45273706f5a",
+        "title": {
+          "ua": "Статут 2012",
+          "ru": "Статут 2012"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_ad828d339a9ed0d1eccdb45273706f5a/1c99c7c7708e0b0b.pdf",
+            "name": "Статут2012.pdf"
+          },
+          {
+            "url": "/files/documents/SD_ad828d339a9ed0d1eccdb45273706f5a/056957e03b8ec930.p7s",
+            "name": "Статут2012.pdf.p7s.p7s"
+          }
+        ]
       }
     ]
   },
   {
-    "year": "інші документи",
-    "items": [
+    "title": {
+      "ua": "Інші документи",
+      "ru": "Другие документы"
+    },
+    "documents": [
       {
-        "title": "Організаційна структура",
-        "url": "../assets/docs/other/Організаційна структура.pdf",
-        "url2": "../assets/docs/other/Організаційна структура.pdf.p7s.p7s"
+        "id": "SD_a98844cc45d924d689a2eb872c89191a",
+        "title": {
+          "ua": "Організаційна структура",
+          "ru": "Організаційна структура"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_a98844cc45d924d689a2eb872c89191a/5be5e62b34b513a7.pdf",
+            "name": "Організаційна структура.pdf"
+          },
+          {
+            "url": "/files/documents/SD_a98844cc45d924d689a2eb872c89191a/64bb745e7e0e9b7e.p7s",
+            "name": "Організаційна структура.pdf.p7s.p7s"
+          }
+        ]
       },
       {
-        "title": "Структура власності",
-        "url": "../assets/docs/other/Структура  власності.pdf",
-        "url2": "../assets/docs/other/Структура  власності.pdf.p7s.p7s"
+        "id": "SD_40448a37f62c82281ee11ebfd3a06cad",
+        "title": {
+          "ua": "Структура власності",
+          "ru": "Структура власності"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_40448a37f62c82281ee11ebfd3a06cad/dddcbc9cbd3bf344.pdf",
+            "name": "Структура  власності.pdf"
+          },
+          {
+            "url": "/files/documents/SD_40448a37f62c82281ee11ebfd3a06cad/19372243ee9ed863.p7s",
+            "name": "Структура  власності.pdf.p7s.p7s"
+          }
+        ]
       },
       {
-        "title": "Повідомлення про проведення річних загальних зборів",
-        "url": "../assets/docs/other/Публікація_повідомлення_про_проведення.docx"
+        "id": "SD_587035fc2c99314f9a269aed7afe1508",
+        "title": {
+          "ua": "Повідомлення про проведення річних загальних зборів",
+          "ru": "Повідомлення про проведення річних загальних зборів"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_587035fc2c99314f9a269aed7afe1508/7e44c923c7d9f4b9.docx",
+            "name": "Публікація_повідомлення_про_проведення.docx"
+          }
+        ]
       },
       {
-        "title": "Інформація про загальну кількість акцій та голосуючих акцій",
-        "url": "../assets/docs/other/Інформація про загальну кількість акцій та голосуючих акцій станом на дату складання переліку акціонерів.docx"
+        "id": "SD_e47a9568270a5febdb14b193e04ac51a",
+        "title": {
+          "ua": "Інформація про загальну кількість акцій та голосуючих акцій",
+          "ru": "Інформація про загальну кількість акцій та голосуючих акцій"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_e47a9568270a5febdb14b193e04ac51a/eeaf1b6da222b70c.docx",
+            "name": "Інформація про загальну кількість акцій та голосуючих акцій станом на дату складання переліку акціонерів.docx"
+          }
+        ]
       },
       {
-        "title": "Особлива інформація",
-        "url": "../assets/docs/other/особлива інформація.htm_.pdf"
+        "id": "SD_868dcea301d0f8cbbf75e8b4b7002062",
+        "title": {
+          "ua": "Особлива інформація",
+          "ru": "Особлива інформація"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_868dcea301d0f8cbbf75e8b4b7002062/9c2729eacc49a486.pdf",
+            "name": "особлива інформація.htm_.pdf"
+          }
+        ]
       },
       {
-        "title": "Повідомлення про проведення позачергових загальних зборів",
-        "url": "../assets/docs/other/Публікація_повідомлення_про_проведення 1.docx"
+        "id": "SD_f2f4ff9dd2327affcdf14ad1b915346d",
+        "title": {
+          "ua": "ПОВІДОМЛЕННЯ.pdf",
+          "ru": "ПОВІДОМЛЕННЯ.pdf"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_f2f4ff9dd2327affcdf14ad1b915346d/5041fa7b68d79e1e.pdf",
+            "name": "ПОВІДОМЛЕННЯ.pdf"
+          }
+        ]
       },
       {
-        "title": "ПОВІДОМЛЕННЯ.pdf",
-        "url": "../assets/docs/other/ПОВІДОМЛЕННЯ.pdf"
+        "id": "SD_f1edb3077604e5224f6eddff698bb1a9",
+        "title": {
+          "ua": "Iнформацiя про загальну кiлькiсть акцiй.pdf",
+          "ru": "Iнформацiя про загальну кiлькiсть акцiй.pdf"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_f1edb3077604e5224f6eddff698bb1a9/c77cf630e6e9335a.pdf",
+            "name": "Iнформацiя про загальну кiлькiсть акцiй.pdf"
+          }
+        ]
       },
       {
-        "title": "Iнформацiя про загальну кiлькiсть акцiй.pdf",
-        "url": "../assets/docs/other/Iнформацiя про загальну кiлькiсть акцiй.pdf"
+        "id": "SD_4670609ce310463f048ef445de7fe7ec",
+        "title": {
+          "ua": "Відомості про зміну складу посадових осіб",
+          "ru": "Відомості про зміну складу посадових осіб"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_4670609ce310463f048ef445de7fe7ec/f2a572b47de46d50.pdf",
+            "name": "IMG_20230215_0002.pdf"
+          }
+        ]
       },
       {
-        "title": "Відомості про зміну складу посадових осіб",
-        "url": "../assets/docs/other/IMG_20230215_0002.pdf"
-      },
-      {
-        "title": "Титульний аркуш Повідомлення",
-        "url": "../assets/docs/other/IMG_20230215_0001.pdf"
+        "id": "SD_977be1f140834f5e0cf4964a787b62a5",
+        "title": {
+          "ua": "Титульний аркуш Повідомлення",
+          "ru": "Титульний аркуш Повідомлення"
+        },
+        "files": [
+          {
+            "url": "/files/documents/SD_977be1f140834f5e0cf4964a787b62a5/258e66334687b262.pdf",
+            "name": "IMG_20230215_0001.pdf"
+          }
+        ]
       }
     ]
   }

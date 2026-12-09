@@ -42,3 +42,5 @@ public/images/products/crm/
 public/images/generated/products/crm/
 # Blog covers and images from the CRM: downloaded by scripts/sync.js, cached in CI, never committed
 public/images/blog/
+# Site documents from the CRM (/documents/): downloaded by scripts/sync.js, cached in CI, never committed
+public/files/documents/
