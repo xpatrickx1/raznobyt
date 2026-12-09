@@ -4918,8 +4918,13 @@ a.lang-btn {
 }
 
 /* ── Обкладинка статті з текстом поверх (SEO-ТЗ article-cover-title, 2026-12-08) ── */
-.article-hero {
-  padding-top: 20px;
+/* .container задає padding: 0 16px і перебивав відступ — тому вища специфічність */
+.container.article-hero {
+  padding-top: 24px;
+}
+
+.article-hero .breadcrumbs {
+  margin-bottom: 16px;
 }
 
 .breadcrumbs--light .breadcrumbs__link {
