@@ -145,14 +145,26 @@ async function syncMedia(items, baseUrl, offline, root = MEDIA_ROOT, label = "Me
     while (queue.length) {
       const { rel, hash, local } = queue.shift();
       try {
-        const res = await fetch(mediaUrl(baseUrl, rel));
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const type = res.headers.get("content-type") || "";
-        if (type.includes("text/html")) throw new Error("got HTML instead of a media file");
-
-        const buf = Buffer.from(await res.arrayBuffer());
+        // The CRM host now and then answers 403/5xx to a burst of parallel requests:
+        // retry a failed download twice before giving up. A wrong file (hash) is not retried.
+        let buf;
+        for (let attempt = 1; ; attempt++) {
+          try {
+            const res = await fetch(mediaUrl(baseUrl, rel));
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const type = res.headers.get("content-type") || "";
+            if (type.includes("text/html")) throw new Error("got HTML instead of a media file");
+            buf = Buffer.from(await res.arrayBuffer());
+            break;
+          } catch (err) {
+            if (attempt >= 3) throw err;
+            await new Promise((r) => setTimeout(r, 2000 * attempt));
+          }
+        }
         const gotHash = createHash("sha256").update(buf).digest("hex");
-        if (hash && gotHash !== hash) throw new Error("SHA-256 mismatch");
+        if (hash && gotHash !== hash) {
+          throw new Error(`SHA-256 mismatch (got ${buf.length} bytes; a text-mode FTP upload changes line endings)`);
+        }
 
         await fs.mkdir(path.dirname(local), { recursive: true });
         const tmp = `${local}.download`;
