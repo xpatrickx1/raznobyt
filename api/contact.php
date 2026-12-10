@@ -30,10 +30,55 @@ function reject_spam(string $reason): void
         $_SERVER['REMOTE_ADDR'] ?? '-'
     ));
 
+    report_spam_to_crm($reason);
+
     respond([
         'success' => true,
         'message' => 'Заявку успішно відправлено',
     ]);
+}
+
+/**
+ * Copies a rejected submission to the CRM («Спам» section), so a real customer
+ * caught by the filter can still be found. Best effort: short timeout, errors ignored.
+ */
+function report_spam_to_crm(string $reason): void
+{
+    $configFile = dirname(__DIR__, 2) . '/mail-config.php';
+    $config = is_file($configFile) ? (require $configFile) : [];
+    $leadsUrl = (string) ($config['crm_api_url'] ?? '');
+    $token = (string) ($config['crm_api_token'] ?? '');
+    if ($leadsUrl === '' || $token === '' || !function_exists('curl_init')) {
+        return;
+    }
+    // .../integrations/website/leads -> .../integrations/website/spam
+    $url = preg_replace('#/leads/?$#', '/spam', $leadsUrl);
+    $field = static fn (string $k, int $max) => mb_substr(trim((string) ($_POST[$k] ?? '')), 0, $max);
+    $payload = [
+        'reason' => mb_substr($reason, 0, 255),
+        'name' => $field('name', 160),
+        'phone' => $field('contact', 60),
+        'product' => $field('product', 255),
+        'message' => $field('message', 5000),
+        'page_url' => $field('page_url', 500),
+        'referrer' => $field('referrer', 500),
+        'utm_source' => $field('utm_source', 255),
+        'utm_medium' => $field('utm_medium', 255),
+        'utm_campaign' => $field('utm_campaign', 255),
+        'ip' => (string) ($_SERVER['REMOTE_ADDR'] ?? ''),
+        'user_agent' => mb_substr((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 255),
+    ];
+    $ch = curl_init($url);
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 2,
+        CURLOPT_TIMEOUT => 3,
+        CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'X-Website-Token: ' . $token],
+        CURLOPT_POSTFIELDS => json_encode($payload, JSON_UNESCAPED_UNICODE),
+    ]);
+    @curl_exec($ch);
+    curl_close($ch);
 }
 
 /** Max $limit submissions per IP within $window seconds (file-based, outside the web root). */
