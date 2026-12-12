@@ -42,7 +42,7 @@ export default function Catalog() {
         </div>
       </div> */}
 
-      <div className="container section-sm">
+      <div className="container section-sm catalog-page-body">
         <div className="catalog-categories-grid fade-up fade-up-1">
           {categories.map(cat => {
             const count = getCategoryProductCount(cat.id);

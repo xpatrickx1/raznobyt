@@ -5023,3 +5023,21 @@ a.lang-btn {
     background: linear-gradient(90deg, rgba(14, 38, 56, .9) 0%, rgba(14, 38, 56, .35) 75%, rgba(14, 38, 56, 0) 100%);
   }
 }
+
+/* Catalog page: the inline critical CSS (.container{padding:…}) is placed after the
+   stylesheet and wiped the vertical padding of .section-sm. Higher specificity restores it. */
+.container.catalog-page-body {
+  padding: 48px 24px;
+}
+
+@media (max-width: 1024px) {
+  .container.catalog-page-body {
+    padding: 32px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container.catalog-page-body {
+    padding: 24px 16px;
+  }
+}
