@@ -241,9 +241,11 @@ export default function CategoryView({
 
     // Тексти хвиль 1 і 2 (INTRO/TEXT/FAQ) мають пріоритет над старими текстами категорій.
     // Хвиля 2 — лише категорії (cat.kind !== 'collection'), щоб id добірки не збігся з id категорії.
-    const richEntry = wave1Texts[cat.id]?.[lang]
-        || (cat.kind !== 'collection' ? wave2Texts[cat.id]?.[lang] : null)
-        || null;
+    const wave1Entry = wave1Texts[cat.id]?.[lang] || null;
+    const wave2Entry = !wave1Entry && cat.kind !== 'collection' ? (wave2Texts[cat.id]?.[lang] || null) : null;
+    // Хвиля 2: вступ не показуємо над товарами (рішення CEO 22.12) — він іде першим абзацом тексту під товарами.
+    const richEntry = wave1Entry
+        || (wave2Entry ? { ...wave2Entry, intro: null, text: (wave2Entry.intro || '') + (wave2Entry.text || '') } : null);
     const catTextEntry = richEntry ? null : textByCategory[cat.id];
     const TextComp = typeof catTextEntry === 'function' ? catTextEntry : (catTextEntry?.[lang] || catTextEntry?.ua || null);
 
