@@ -1,28 +1,12 @@
-import workwear from './workwear.jsx';
-import workwear_ru from './workwear_ru.jsx';
-import medical from './medical.jsx';
-import medical_ru from './medical_ru.jsx';
-import industrial from './industrial.jsx';
-import industrial_ru from './industrial_ru.jsx';
 import fire from './fire.jsx';
 import fire_ru from './fire_ru.jsx';
 import army from './army.jsx';
 import army_ru from './army_ru.jsx';
 
 export const textByCategory = {
-    workwear: {
-        ua: workwear,
-        ru: workwear_ru
-    },
-    medical: {
-        ua: medical,
-        ru: medical_ru
-    },
     // personal (сфера послуг): текст замінено текстом хвилі 1 (categoryText/wave1, T-20261127-02)
-    industrial: {
-        ua: industrial,
-        ru: industrial_ru
-    },
+    // workwear, medical, industrial: тексти замінено текстами хвилі 2 (categoryText/wave2, 2026-12-22);
+    // старі файли workwear*.jsx, medical*.jsx, industrial*.jsx не видалялись
     fire: {
         ua: fire,
         ru: fire_ru

@@ -11,6 +11,7 @@ import { CATEGORY_PAGE_SIZE, getTotalPages } from '../../lib/pagination';
 import { getSeoMeta } from '../../data/seoMeta.js';
 import { COLLECTIONS, collectionPath } from '../../data/collections.js';
 import { wave1Texts } from '../categoryText/wave1/index.js';
+import { wave2Texts } from '../categoryText/wave2/index.js';
 import { CategoryIntro, CategoryTextAndFaq } from './CategoryRichText';
 import { ARTICLES } from '../../data/articles-data.js';
 import { getArticlesForCategory, articlePath, getArticleText } from '../../lib/articles.js';
@@ -238,8 +239,11 @@ export default function CategoryView({
     const seoTitleSuffix = page > 1 ? ` — ${pageWord} ${page}` : '';
     const seoDescSuffix = page > 1 ? ` ${lang === 'ru' ? 'Страница' : 'Сторінка'} ${page}.` : '';
 
-    // Тексти хвилі 1 (INTRO/TEXT/FAQ) мають пріоритет над старими текстами категорій
-    const richEntry = wave1Texts[cat.id]?.[lang] || null;
+    // Тексти хвиль 1 і 2 (INTRO/TEXT/FAQ) мають пріоритет над старими текстами категорій.
+    // Хвиля 2 — лише категорії (cat.kind !== 'collection'), щоб id добірки не збігся з id категорії.
+    const richEntry = wave1Texts[cat.id]?.[lang]
+        || (cat.kind !== 'collection' ? wave2Texts[cat.id]?.[lang] : null)
+        || null;
     const catTextEntry = richEntry ? null : textByCategory[cat.id];
     const TextComp = typeof catTextEntry === 'function' ? catTextEntry : (catTextEntry?.[lang] || catTextEntry?.ua || null);
 
@@ -480,7 +484,7 @@ export default function CategoryView({
                     </div>
                 </div>
 
-                {/* Тексти хвилі 1: текст під товарами + FAQ (лише сторінка 1) */}
+                {/* Тексти хвиль 1 і 2: текст під товарами + FAQ (лише сторінка 1) */}
                 {richEntry && page === 1 && (
                     <div className="seo-text-section" style={{ marginTop: '3rem', paddingTop: '2rem', borderTop: '1px solid #e5e7eb', color: '#333333', fontSize: '0.875rem' }}>
                         <CategoryTextAndFaq entry={richEntry} lang={lang} />
